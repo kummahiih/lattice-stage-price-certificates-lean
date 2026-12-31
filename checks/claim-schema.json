@@ -1,0 +1,79 @@
+{
+  "description": "Optional author statements for this edition only. Check each passage against manuscript_text. On revision send base_version and explicitly resubmit any mappings to keep. Omitted mappings remain on the earlier edition only.",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "assumptions": {
+        "description": "Assumptions the conclusion requires.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 128,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "background": {
+        "description": "Bibliography keys for context only.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 128,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "declaration": {
+        "description": "Optional full name of the declaration in the proof repository, including any namespace, such as MyProject.main_theorem. A replay matches the full name. A name alone confers no verification.",
+        "type": "string"
+      },
+      "dependencies": {
+        "description": "Other claim keys needed for this conclusion. Use [] for none. Circular links are invalid.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 128,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "invalidated_by": {
+        "description": "What would change this conclusion? Give a test, counterexample or failed assumption, up to 4096 UTF-8 bytes.",
+        "type": "string"
+      },
+      "key": {
+        "description": "Unique, stable claim identifier.",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+        "type": "string"
+      },
+      "occurrence": {
+        "description": "Required when the quotation repeats. Count from 1.",
+        "minimum": 1,
+        "type": "integer"
+      },
+      "quote": {
+        "description": "Exact manuscript passage outside TeX comments, up to 1024 UTF-8 bytes.",
+        "type": "string"
+      },
+      "references": {
+        "description": "Bibliography keys for supporting sources.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 128,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "statement": {
+        "description": "What the author concludes, up to 4096 UTF-8 bytes.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "key",
+      "statement",
+      "quote",
+      "dependencies"
+    ],
+    "type": "object"
+  },
+  "maxItems": 64,
+  "type": "array"
+}
