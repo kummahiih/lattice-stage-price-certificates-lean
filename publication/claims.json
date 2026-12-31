@@ -1,0 +1,611 @@
+[
+  {
+    "key": "margin",
+    "statement": "The excess score of a competitor is bounded below by the incoming price margin times rank lost at the meet plus the outgoing margin times rank gained at the join.",
+    "quote": "The score difference satisfies the two-term lower bound in \\eqref{margin}.",
+    "dependencies": [],
+    "assumptions": [
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained."
+    ],
+    "declaration": "LatticeStagePrices.Stage.margin"
+  },
+  {
+    "key": "closed",
+    "statement": "The stage minimizes cost minus price times rank exactly between the two extremal secants, including endpoints.",
+    "quote": "A price minimizes the score at the proposed stage, allowing ties, exactly when it lies in the closed interval.",
+    "dependencies": [
+      "margin"
+    ],
+    "assumptions": [
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained."
+    ],
+    "declaration": "LatticeStagePrices.Stage.optimal_iff"
+  },
+  {
+    "key": "strict",
+    "statement": "The stage uniquely minimizes the score exactly between the two extremal secants, excluding endpoints.",
+    "quote": "A price makes that stage the unique minimizer exactly when it lies in the open interval.",
+    "dependencies": [
+      "margin"
+    ],
+    "assumptions": [
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained."
+    ],
+    "declaration": "LatticeStagePrices.Stage.unique_iff"
+  },
+  {
+    "key": "attain",
+    "statement": "The largest left and smallest right scores in one retained rectangle occur together as endpoints of a realization.",
+    "quote": "For each retained rectangle some realization attains both adverse endpoints.",
+    "dependencies": [],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.rectangle_attained"
+  },
+  {
+    "key": "cover",
+    "statement": "Every realization has a retained rectangle whose left endpoint is at least its own and whose right endpoint is at most its own.",
+    "quote": "Every realization contains a rectangle interval in the sense of the two endpoint inequalities.",
+    "dependencies": [],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.covered"
+  },
+  {
+    "key": "reduction",
+    "statement": "The minimum of an enlargement-monotone objective on realized endpoint pairs exists and equals its minimum on rectangle pairs.",
+    "quote": "For every real objective monotone under enlargement of the endpoint pair, the least value over realizations is attained and equals the minimum over the rectangle pairs.",
+    "dependencies": [
+      "attain",
+      "cover"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "The real objective cannot decrease when the left endpoint decreases or the right endpoint increases."
+    ],
+    "declaration": "LatticeStagePrices.Model.reduction"
+  },
+  {
+    "key": "gap",
+    "statement": "The minimum rectangle width is the least realized width.",
+    "quote": "In particular, the least realized width equals the minimum rectangle width.",
+    "dependencies": [
+      "reduction"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.joint_gap"
+  },
+  {
+    "key": "positive",
+    "statement": "Every realization has positive width exactly when the minimum rectangle width is positive.",
+    "quote": "All realized widths are positive exactly when this minimum is positive.",
+    "dependencies": [
+      "gap"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.forced_iff"
+  },
+  {
+    "key": "hits",
+    "statement": "A finite set hits all realized open intervals exactly when it hits all rectangle intervals.",
+    "quote": "For every finite list, meeting all realized open intervals is equivalent to meeting all retained rectangle intervals.",
+    "dependencies": [
+      "attain",
+      "cover"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.hits_iff"
+  },
+  {
+    "key": "minimal",
+    "statement": "The minimal realized endpoint pairs are precisely the minimal rectangle pairs under enlargement.",
+    "quote": "The minimal endpoint pairs agree in both descriptions.",
+    "dependencies": [
+      "attain",
+      "cover"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.minimal_iff"
+  },
+  {
+    "key": "clearance",
+    "statement": "For each nonempty finite price set, the least realized best signed margin equals the minimum best margin over rectangles.",
+    "quote": "For each nonempty finite list the least realized best signed margin equals the minimum computed on the rectangles.",
+    "dependencies": [
+      "reduction"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.clearance_reduction"
+  },
+  {
+    "key": "half",
+    "statement": "The clearance of any nonempty finite set is at most half the least width.",
+    "quote": "No list has clearance above half the least width.",
+    "dependencies": [
+      "gap"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.clearance_le_half"
+  },
+  {
+    "key": "midpoints",
+    "statement": "The set of all rectangle midpoints has clearance equal to half the least width.",
+    "quote": "The set of rectangle midpoints attains that value.",
+    "dependencies": [
+      "half"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.midpoint_optimal"
+  },
+  {
+    "key": "count",
+    "statement": "There are at most as many distinct midpoints as retained rectangles.",
+    "quote": "Its cardinality is at most the number of retained indices.",
+    "dependencies": [],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.midpoint_card"
+  },
+  {
+    "key": "piercing",
+    "statement": "There exist a finite hitting set and a pairwise disjoint subfamily with the same cardinality.",
+    "quote": "Every finite family of nonempty open intervals admits a hitting set and a disjoint subfamily of equal size.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite indexed family of open real intervals with positive widths."
+    ],
+    "declaration": "LatticeStagePrices.Piercing.exists_equal",
+    "background": [
+      "gallai"
+    ]
+  },
+  {
+    "key": "packing",
+    "statement": "Every pairwise disjoint subfamily has size bounded by the size of every hitting set.",
+    "quote": "Every disjoint subfamily has size at most that of any hitting set.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite indexed family of open real intervals and a finite hitting set."
+    ],
+    "declaration": "LatticeStagePrices.Piercing.packing_le_hits",
+    "background": [
+      "gallai"
+    ]
+  },
+  {
+    "key": "tolerance",
+    "statement": "A budget permits signed margin strictly above a specified value in each realization exactly when all packings of the corresponding trimmed rectangle intervals fit the budget.",
+    "quote": "When twice the strict tolerance is below the least width, a price budget suffices exactly when every disjoint family of trimmed rectangle intervals fits the budget.",
+    "dependencies": [
+      "piercing",
+      "packing",
+      "attain",
+      "cover"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "Twice the tolerance is less than the least rectangle width."
+    ],
+    "declaration": "LatticeStagePrices.Model.budget_at_margin"
+  },
+  {
+    "key": "edges",
+    "statement": "A finite set exposes the proposed stage throughout the family exactly when it hits every optimized open edge interval.",
+    "quote": "With the ordered and compatibility hypotheses together, a list exposes the stage in all realizations exactly when it meets every optimized edge interval.",
+    "dependencies": [
+      "strict"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "The stated secants in each realization are its endpoints."
+    ],
+    "declaration": "LatticeStagePrices.Model.exposes_iff_edges"
+  },
+  {
+    "key": "budget",
+    "statement": "At most n prices suffice exactly when n rectangles within the strict score inequality cover every edge. Empty rectangles are allowed.",
+    "quote": "For finite sides, a budget of $n$ prices suffices exactly when $n$ rectangles inside the strict threshold relation cover the edge relation, allowing empty rectangles.",
+    "dependencies": [
+      "edges"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "Finite sides. Each pair of realized endpoints consists of the extremal secants."
+    ],
+    "declaration": "LatticeStagePrices.Model.exposing_budget",
+    "background": [
+      "rough"
+    ]
+  },
+  {
+    "key": "shortest",
+    "statement": "A shortest exposing set and a largest disjoint family of rectangle intervals have equal size, bounded by the number of retained rectangles.",
+    "quote": "If the stage is forced, a shortest exposing list exists with size equal to a maximum disjoint family of rectangle intervals and at most the number of retained rectangles.",
+    "dependencies": [
+      "strict",
+      "hits",
+      "positive",
+      "piercing",
+      "packing"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "The endpoints are the corresponding secants in every realization. Each realization admits strict exposure."
+    ],
+    "declaration": "LatticeStagePrices.Model.shortest_exposing_list"
+  },
+  {
+    "key": "coloring",
+    "statement": "A joint configuration exists exactly when some single coloring passes both local tests.",
+    "quote": "For finite tables, the common-coloring test is exact.",
+    "dependencies": [],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests."
+    ],
+    "declaration": "LatticeStagePrices.Coloring.joint_iff",
+    "background": [
+      "III"
+    ]
+  },
+  {
+    "key": "fits",
+    "statement": "Left acceptance implies that the row names inject into the positions at each level.",
+    "quote": "A left acceptance witness embeds the distinct report names into the available positions at each level.",
+    "dependencies": [],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests."
+    ],
+    "declaration": "LatticeStagePrices.Coloring.fits_of_left",
+    "background": [
+      "III"
+    ]
+  },
+  {
+    "key": "codes",
+    "statement": "The code count of a type is at most the product, over levels with g positions, of (1+g) to the power g.",
+    "quote": "The number of colorings for one type, discarding the entire type if any level is impossible, is bounded by the product of the position counts increased by one, each raised to its original count.",
+    "dependencies": [],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests.",
+      "Finitely many levels, rows and positions.",
+      "The code type is empty if the row names fail to inject at any level."
+    ],
+    "declaration": "LatticeStagePrices.Coloring.code_bound"
+  },
+  {
+    "key": "tagged",
+    "statement": "Membership in some joint relation is equivalent to common acceptance of a tagged code.",
+    "quote": "Taking the union over types gives an exact cover by tagged colorings.",
+    "dependencies": [
+      "coloring",
+      "fits"
+    ],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests."
+    ],
+    "declaration": "LatticeStagePrices.Coloring.tagged_iff",
+    "background": [
+      "III"
+    ]
+  },
+  {
+    "key": "sum",
+    "statement": "The number of tagged codes is bounded by the sum of the position products across types.",
+    "quote": "Their number is bounded by the sum of those products.",
+    "dependencies": [
+      "codes"
+    ],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests.",
+      "Finitely many levels, rows and positions.",
+      "There are finitely many candidate types."
+    ],
+    "declaration": "LatticeStagePrices.Coloring.tagged_bound"
+  },
+  {
+    "key": "optimal",
+    "statement": "A nonempty price set within the sum bound attains half the least width as its worst signed margin. No nonempty finite competitor improves it.",
+    "quote": "With attained edge scores, a list within the tagged bound attains the best possible signed clearance.",
+    "dependencies": [
+      "tagged",
+      "sum",
+      "gap",
+      "clearance",
+      "midpoints",
+      "count"
+    ],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests.",
+      "Finite sides, types and tables with a union of joint tests equal to the edge relation. Nonempty realization family satisfying edge validity, both endpoint bounds and joint attainment on every edge."
+    ],
+    "declaration": "LatticeStagePrices.Transfer.optimal_prices"
+  },
+  {
+    "key": "finite",
+    "statement": "Some set with size at most the sum bound hits every realized open interval.",
+    "quote": "If every realized interval has positive width, a list within that bound meets every realized open interval.",
+    "dependencies": [
+      "tagged",
+      "sum",
+      "positive",
+      "midpoints",
+      "count",
+      "clearance"
+    ],
+    "assumptions": [
+      "At every level the left reports exhaust the row names, distinct rows differ on some right test, and one admissible local configuration must serve all tests.",
+      "Finite sides, types and tables with a union of joint tests equal to the edge relation. Nonempty realization family satisfying edge validity, both endpoint bounds and joint attainment on every edge.",
+      "All realized endpoint differences are strictly positive."
+    ],
+    "declaration": "LatticeStagePrices.Transfer.finite_prices"
+  },
+  {
+    "key": "conflict",
+    "statement": "The two edge intervals are disjoint exactly when one opening is at least the opposite closing.",
+    "quote": "For two nonempty edge intervals, a failed cross comparison is equivalent to disjointness.",
+    "dependencies": [],
+    "assumptions": [
+      "Two nonempty open real intervals with left and right scores."
+    ],
+    "declaration": "LatticeStagePrices.Threshold.conflict_iff"
+  },
+  {
+    "key": "edge-obstructions",
+    "statement": "At most n prices hit all required edges exactly when every set of edges with pairwise failed cross comparisons has size at most n.",
+    "quote": "A price budget suffices for the edges exactly when it bounds the size of every pairwise conflicting set of feasible edges.",
+    "dependencies": [
+      "conflict",
+      "piercing",
+      "packing"
+    ],
+    "assumptions": [
+      "The sides are finite. Every feasible edge has a strictly smaller opening than closing."
+    ],
+    "declaration": "LatticeStagePrices.Threshold.obstruction_budget",
+    "background": [
+      "gallai",
+      "rough"
+    ]
+  },
+  {
+    "key": "cover-obstructions",
+    "statement": "At most n rectangles in the strict threshold relation cover the required pairs exactly when every pairwise conflicting set of required pairs has size at most n.",
+    "quote": "The same test characterizes covers by rectangles inside the threshold relation.",
+    "dependencies": [
+      "edge-obstructions"
+    ],
+    "assumptions": [
+      "The sides are finite. Every feasible edge has a strictly smaller opening than closing."
+    ],
+    "declaration": "LatticeStagePrices.Threshold.cover_iff_obstructions",
+    "background": [
+      "rough"
+    ]
+  },
+  {
+    "key": "obstruction-budget",
+    "statement": "A budget of n prices permits unique minimization across the family exactly when every set of pairwise conflicting feasible edges has size at most n.",
+    "quote": "Under the ordered hypotheses and forcing, this is also the exact budget test for unique minimization.",
+    "dependencies": [
+      "budget",
+      "cover-obstructions",
+      "strict"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "The stated secants are the endpoints of every realization, and each realization admits strict exposure at some price.",
+      "Both record sets are finite."
+    ],
+    "declaration": "LatticeStagePrices.Model.obstruction_budget"
+  },
+  {
+    "key": "closed-packing",
+    "statement": "Every packing of closed real intervals has cardinality at most that of any hitting set.",
+    "quote": "For closed intervals, the size of every disjoint family is bounded by the size of any hitting set.",
+    "dependencies": [],
+    "assumptions": [
+      "Finite indexed family, packing and hitting set."
+    ],
+    "declaration": "LatticeStagePrices.Closed.packing_le_hits"
+  },
+  {
+    "key": "closed-piercing",
+    "statement": "There exist a hitting set and a disjoint subfamily of closed intervals of equal size.",
+    "quote": "A finite family of nonempty closed intervals has a hitting set and a disjoint subfamily of equal size, allowing singletons.",
+    "dependencies": [
+      "closed-packing"
+    ],
+    "assumptions": [
+      "Finite indexed family of nonempty closed real intervals, including possible singletons."
+    ],
+    "declaration": "LatticeStagePrices.Closed.exists_equal",
+    "background": [
+      "gallai"
+    ]
+  },
+  {
+    "key": "weak-trim",
+    "statement": "A nonempty finite price set reaches a weak clearance target exactly when it intersects all closed rectangle intervals trimmed at that target.",
+    "quote": "A nonempty finite list has clearance at least a given value exactly when it hits all closed intervals trimmed by that value.",
+    "dependencies": [],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.clearance_ge_iff"
+  },
+  {
+    "key": "shortest-optimal",
+    "statement": "A shortest nonempty price set attaining half the least width and a largest packing of the closed half-width trims have equal size, bounded by the rectangle count.",
+    "quote": "At half the least width, a shortest optimal list and a largest closed packing have equal size.",
+    "dependencies": [
+      "half",
+      "weak-trim",
+      "closed-piercing",
+      "closed-packing"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.shortest_optimal_list"
+  },
+  {
+    "key": "optimal-budget",
+    "statement": "The budget for attaining half the least width is feasible exactly when it bounds every disjoint family of rectangle intervals closed and trimmed by half the least width.",
+    "quote": "Thus a price budget allows optimal clearance exactly when it bounds every such packing.",
+    "dependencies": [
+      "shortest-optimal"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds."
+    ],
+    "declaration": "LatticeStagePrices.Model.optimal_budget"
+  },
+  {
+    "key": "optimal-exposure",
+    "statement": "At most n prices suffice for strict exposure and best worst realized margin simultaneously exactly when every packing of the closed optimal trims has size at most n.",
+    "quote": "For a forced stage this budget test simultaneously guarantees strict exposure and optimal worst clearance over the actual realizations.",
+    "dependencies": [
+      "strict",
+      "positive",
+      "clearance",
+      "optimal-budget"
+    ],
+    "assumptions": [
+      "A nonempty finite exact cover by finite nonempty rectangles. Realizations lie over edges. The left endpoint is bounded above by its left score, the right endpoint below by its right score. Every edge jointly attains both bounds.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "The stated secants are the endpoints of every realization, and each realization admits strict exposure at some price."
+    ],
+    "declaration": "LatticeStagePrices.Model.optimal_exposing_budget"
+  },
+  {
+    "key": "transport",
+    "statement": "Transport by a common additive isomorphism preserves the cardinality of the intersection of the mapped left subgroup and the right subgroup.",
+    "quote": "Transporting both traces through a common isomorphism preserves their intersection order.",
+    "dependencies": [],
+    "assumptions": [
+      "Additive commutative groups, subgroups on the two sides, an isomorphism between the sides and a further isomorphism from the right group."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.transport"
+  },
+  {
+    "key": "matching",
+    "statement": "One isomorphism matching the prescribed intersection orders exists exactly when some representative admits both placements with matching reports.",
+    "quote": "A single matching isomorphism exists exactly when the two sides can be placed consistently in one representative.",
+    "dependencies": [
+      "transport"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The supplied family contains a representative of every right boundary up to isomorphism."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.matching_iff",
+    "background": [
+      "II"
+    ]
+  },
+  {
+    "key": "subgroup-colors",
+    "statement": "Records match exactly when they accept a common tagged coloring of actual subgroups.",
+    "quote": "Equivalently, both sides accept one tagged subgroup coloring.",
+    "dependencies": [
+      "matching",
+      "tagged"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The supplied family contains a representative of every right boundary up to isomorphism."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.certificate_iff",
+    "background": [
+      "II",
+      "III"
+    ]
+  },
+  {
+    "key": "subgroup-count",
+    "statement": "The number of tagged subgroup codes is bounded by the sum over the supplied group representatives of the products of (1+t)^t over interior orders, with t the subgroup count at that order.",
+    "quote": "For finite representatives and finite left probe sets, the number of these codes is bounded by the sum of subgroup products in \\eqref{hbound}.",
+    "dependencies": [
+      "sum"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The candidate group family and left probe sets at each level are finite."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.certificate_bound"
+  },
+  {
+    "key": "subgroup-optimum",
+    "statement": "Some nonempty price set within the subgroup bound attains half the least realized width as its worst margin. No nonempty finite competitor improves this value.",
+    "quote": "The subgroup bound permits a list attaining half the least width as its optimal worst signed clearance.",
+    "dependencies": [
+      "matching",
+      "subgroup-count",
+      "optimal"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The supplied family contains a representative of every right boundary up to isomorphism.",
+      "The candidate group family and left probe sets at each level are finite.",
+      "Finite record sets. A nonempty family of realizations lies over precisely the matching relation. Left scores bound openings above, right scores bound closings below, and each edge attains both bounds together."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.optimal_prices"
+  },
+  {
+    "key": "subgroup-hits",
+    "statement": "A price set of size at most the subgroup bound hits every realized open interval.",
+    "quote": "For positive widths a list within the bound meets every realized open interval.",
+    "dependencies": [
+      "matching",
+      "subgroup-count",
+      "finite"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The supplied family contains a representative of every right boundary up to isomorphism.",
+      "The candidate group family and left probe sets at each level are finite.",
+      "Finite record sets. A nonempty family of realizations lies over precisely the matching relation. Left scores bound openings above, right scores bound closings below, and each edge attains both bounds together.",
+      "Every realized width is strictly positive."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.finite_prices"
+  },
+  {
+    "key": "subgroup-exposure",
+    "statement": "A single list within the subgroup bound achieves both unique minimization in each realization and the largest possible worst signed margin, half the least realized width.",
+    "quote": "With the ordered secant laws and forcing, a single list within the subgroup bound both uniquely minimizes the original score in every realization at some listed price and attains optimal worst clearance.",
+    "dependencies": [
+      "subgroup-optimum",
+      "strict"
+    ],
+    "assumptions": [
+      "The left and right records supply finite abelian groups of the same order and actual subgroup traces. Left probes are indexed by proper nontrivial divisors of that order. The table prescribes all their intersection sizes with the right probes.",
+      "The supplied family contains a representative of every right boundary up to isomorphism.",
+      "The candidate group family and left probe sets at each level are finite.",
+      "Finite record sets. A nonempty family of realizations lies over precisely the matching relation. Left scores bound openings above, right scores bound closings below, and each edge attains both bounds together.",
+      "On an order lattice the real rank is strictly increasing and modular, the cost submodular. Incoming and outgoing extremal secants at the proposed stage are attained.",
+      "The stated secants are the endpoints of every realization, and each realization admits strict exposure at some price."
+    ],
+    "declaration": "LatticeStagePrices.Subgroups.exposing_prices"
+  }
+]

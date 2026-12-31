@@ -6,7 +6,16 @@
 
 Several lattices can agree on all coordinate counts. They can even agree that a particular subspace must appear in the canonical filtration while disagreeing about which price makes it the unique winner. How short can a single list of prices be if each lattice only needs one successful price from the list?
 
-Theorem 8.2 replaces all realizations by a finite family of open intervals. The shortest list has as many prices as the largest pairwise disjoint family of intervals. A list of midpoints attains the best possible worst clearance. In Section 9 the compatibility relation needs 81 rectangles and the stage needs two prices.
+Theorems 1.1 and 1.2 give two answers. A shortest list has the same size as a largest set of feasible pairs that cannot share a price, two at a time. The order of the finite abelian boundary alone bounds the list size. Theorem 8.5 also finds the fewest prices attaining the best worst clearance. In Section 9 the compatibility relation needs 81 rectangles, yet the unique shortest list with optimal clearance has two prices.
+
+## Where to start
+
+| Question | Paper | Lean proof |
+| --- | --- | --- |
+| When does one price expose the stage? | Section 2 | [Attained secants](LatticeStagePrices/Stage.lean) |
+| What proves that fewer prices cannot work? | Theorems 1.1 and 8.4 | [Cross comparisons](LatticeStagePrices/Obstruction.lean) |
+| What changes if we maximize the margin? | Theorem 8.5 | [Closed intervals](LatticeStagePrices/Closed.lean) |
+| How can both sides use a single group identification? | Theorems 1.2 and 8.8 | [Subgroup matching](LatticeStagePrices/Subgroups.lean) |
 
 ## Replay
 
@@ -17,14 +26,14 @@ lake exe cache get
 bash replay.sh
 ```
 
-The root project is discoverable by its `lean-toolchain` and `lakefile.toml`. Its default target imports all eight proof modules. The script runs the build, checks theorem dependencies and the publication files, replays the kernel and compares both module lists with the source files.
+The root project is discoverable by its `lean-toolchain` and `lakefile.toml`. Its default target imports all eleven proof modules. The script runs the build, checks theorem dependencies and the publication files, replays the kernel and compares both module lists with the source files.
 
 - [Local verification record](checks/RESULTS.md)
-- [The three theorems connecting prices to unique minimizers](LatticeStagePrices.lean)
+- [Theorems connecting the bounds to strict minimization](LatticeStagePrices.lean)
 - [Article files and build instructions](publication/README.md)
 
 ## Scope
 
-The ordered model assumes attained extremal slopes. The compatibility model assumes an exact rectangle cover and jointly attained adverse scores. A separate theorem constructs such a cover from abstract local tables. The paper proves or cites the geometric, probabilistic and representation-theoretic inputs. See Section 13 for the boundary of the formal statements.
+The ordered model assumes attained extremal slopes. The compatibility model assumes an exact rectangle cover and jointly attained adverse scores. The project constructs a cover from local tables and specializes it to actual subgroup intersections. It assumes the record construction and the interpretation of the endpoint scores. The paper proves or cites the geometric, probabilistic and representation-theoretic inputs. See Section 13 for the boundary of the formal statements.
 
 The audit and replay scripts adapt the earlier verification projects. Their [MIT notice](checks/LICENSE) is retained. The local verification record is separate from an external journal replay.

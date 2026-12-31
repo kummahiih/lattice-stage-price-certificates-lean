@@ -38,7 +38,10 @@ def main(audit):
     theorems = set(re.findall(r"^THEOREM (\S+)$", read(audit), re.M))
     schema = json.loads(read(Path("checks/claim-schema.json")))
     claims_path = folder / "certxiv-v1-claims.json"
+    short_path = folder / "claims.json"
+    require(short_path.read_bytes() == claims_path.read_bytes(), "Mismatched claims files")
     claims = json.loads(read(claims_path))
+    claim_table = read(Path("CLAIMS.md"))
     require(isinstance(claims, list) and 0 < len(claims) <= schema["maxItems"], "Array size")
     item = schema["items"]
     graph, mapped = {}, set()
@@ -65,6 +68,16 @@ def main(audit):
         decl = claim["declaration"]
         require(decl in theorems and decl not in mapped, decl)
         require(decl.startswith("LatticeStagePrices.") and "._" not in decl, decl)
+        name = decl.removeprefix("LatticeStagePrices.")
+        entry = [row for row in claim_table.splitlines() if row.startswith(f"| {key} | ")]
+        require(len(entry) == 1 and claim["statement"] in entry[0], f"Missing claim row {key}")
+        link = re.search(r"\[`" + re.escape(name) + r"`\]\(([^)]+)\)", entry[0])
+        require(link, f"Missing proof link for {key}")
+        path = Path(link.group(1))
+        require(path in [Path("LatticeStagePrices.lean"), *Path("LatticeStagePrices").glob("*.lean")],
+                f"Invalid proof path for {key}")
+        theorem = re.escape(name.rsplit(".", 1)[1])
+        require(re.search(r"^theorem " + theorem + r"\b", read(path), re.M), f"Missing proof {decl}")
         mapped.add(decl)
         graph[key] = claim["dependencies"]
     require(all(set(ds) <= graph.keys() for ds in graph.values()), "Missing dependency")
@@ -72,7 +85,7 @@ def main(audit):
 
     pdf = paper.with_suffix(".pdf").read_bytes()
     require(pdf.startswith(b"%PDF-") and len(pdf) < 25_000_000, "PDF header or size")
-    files = [claims_path] + [paper.with_suffix(ext) for ext in (".bib", ".pdf", ".tex")]
+    files = [claims_path, short_path] + [paper.with_suffix(ext) for ext in (".bib", ".pdf", ".tex")]
     expected = [f"{sha256(f.read_bytes()).hexdigest()}  {f.name}" for f in files]
     require(sorted(read(folder / "SHA256SUMS").splitlines()) == sorted(expected), "Edition digests")
     print(f"PASS {len(graph)} unique passages and Lean theorems, acyclic dependencies, "

@@ -1,8 +1,19 @@
-# Claims for edition 1
+# Claim map for the first submission
 
-The [JSON array](publication/certxiv-v1-claims.json) pairs exact passages of Section 13 with Lean theorems. Each row gives the declaration relative to the namespace `LatticeStagePrices`. The link opens its defining module. See the JSON for the hypotheses and logical dependencies.
+[Manuscript](publication/price-certificates.pdf) · [Edition-specific JSON](publication/certxiv-v1-claims.json) · [Verification record](checks/RESULTS.md)
 
-The geometric application needs a separate proof that the secants and the jointly attained endpoint model describe the lattices in question. Sections 2 and 4–9 give the mathematical arguments, including the use of earlier papers. The formal table test starts with local configurations and reports. The Lean proofs here do not construct them from groups or matroids, verify the numerical example, or certify the entire paper.
+Each key identifies one exact passage of Section 13 and one named Lean theorem. Declaration names below are relative to the namespace `LatticeStagePrices`. Click a name to open its proof. The JSON spells out the hypotheses and logical dependencies. Background citations give context for the mathematical argument.
+
+| Main result | Scope of the Lean proof |
+| --- | --- |
+| Theorems 1.1 and 8.4 | Edge and exposed-stage budgets are characterized by the cross test on feasible pairs. |
+| Theorem 8.2 | Jointly attained endpoints and an exact cover imply the reduction for all lists and enlargement-monotone objectives. |
+| Theorem 8.5 | A packing of closed trimmed intervals determines the budget at optimal clearance. |
+| Theorems 1.2 and 8.8 | Finite abelian subgroup matching gives the certificate bound and an optimally robust exposing list under the stated score and secant hypotheses. |
+
+Sections 2, 5 and 6 give the written passage from Euclidean lattices to these models. The records, joint attainment, covering list of group representatives and checks of trivial and full traces must be supplied. The project does not formalize the entropy experiment, the projective classification, metric separation, or the numerical calculation of Section 9.
+
+## Ordered stages, reduction and finite tables
 
 | Key | Statement under the listed assumptions | Lean theorem |
 | --- | --- | --- |
@@ -33,3 +44,35 @@ The geometric application needs a separate proof that the secants and the jointl
 | sum | The number of tagged codes is bounded by the sum of the position products across types. | [`Coloring.tagged_bound`](LatticeStagePrices/Coloring.lean) |
 | optimal | A nonempty price set within the sum bound attains half the least width as its worst signed margin. No nonempty finite competitor improves it. | [`Transfer.optimal_prices`](LatticeStagePrices/Transfer.lean) |
 | finite | Some set with size at most the sum bound hits every realized open interval. | [`Transfer.finite_prices`](LatticeStagePrices/Transfer.lean) |
+
+## Feasible edges and cross comparisons
+
+| Key | Statement under the listed assumptions | Lean theorem |
+| --- | --- | --- |
+| conflict | The two edge intervals are disjoint exactly when one opening is at least the opposite closing. | [`Threshold.conflict_iff`](LatticeStagePrices/Obstruction.lean) |
+| edge-obstructions | At most n prices hit all required edges exactly when every set of edges with pairwise failed cross comparisons has size at most n. | [`Threshold.obstruction_budget`](LatticeStagePrices/Obstruction.lean) |
+| cover-obstructions | At most n rectangles in the strict threshold relation cover the required pairs exactly when every pairwise conflicting set of required pairs has size at most n. | [`Threshold.cover_iff_obstructions`](LatticeStagePrices/Obstruction.lean) |
+| obstruction-budget | A budget of n prices permits unique minimization across the family exactly when every set of pairwise conflicting feasible edges has size at most n. | [`Model.obstruction_budget`](LatticeStagePrices.lean) |
+
+## Optimal clearance
+
+| Key | Statement under the listed assumptions | Lean theorem |
+| --- | --- | --- |
+| closed-packing | Every packing of closed real intervals has cardinality at most that of any hitting set. | [`Closed.packing_le_hits`](LatticeStagePrices/Closed.lean) |
+| closed-piercing | There exist a hitting set and a disjoint subfamily of closed intervals of equal size. | [`Closed.exists_equal`](LatticeStagePrices/Closed.lean) |
+| weak-trim | A nonempty finite price set reaches a weak clearance target exactly when it intersects all closed rectangle intervals trimmed at that target. | [`Model.clearance_ge_iff`](LatticeStagePrices/Closed.lean) |
+| shortest-optimal | A shortest nonempty price set attaining half the least width and a largest packing of the closed half-width trims have equal size, bounded by the rectangle count. | [`Model.shortest_optimal_list`](LatticeStagePrices/Closed.lean) |
+| optimal-budget | The budget for attaining half the least width is feasible exactly when it bounds every disjoint family of rectangle intervals closed and trimmed by half the least width. | [`Model.optimal_budget`](LatticeStagePrices/Closed.lean) |
+| optimal-exposure | At most n prices suffice for strict exposure and best worst realized margin simultaneously exactly when every packing of the closed optimal trims has size at most n. | [`Model.optimal_exposing_budget`](LatticeStagePrices.lean) |
+
+## Subgroup matching and price selection
+
+| Key | Statement under the listed assumptions | Lean theorem |
+| --- | --- | --- |
+| transport | Transport by a common additive isomorphism preserves the cardinality of the intersection of the mapped left subgroup and the right subgroup. | [`Subgroups.transport`](LatticeStagePrices/Subgroups.lean) |
+| matching | One isomorphism matching the prescribed intersection orders exists exactly when some representative admits both placements with matching reports. | [`Subgroups.matching_iff`](LatticeStagePrices/Subgroups.lean) |
+| subgroup-colors | Records match exactly when they accept a common tagged coloring of actual subgroups. | [`Subgroups.certificate_iff`](LatticeStagePrices/Subgroups.lean) |
+| subgroup-count | The number of tagged subgroup codes is bounded by the sum over the supplied group representatives of the products of (1+t)^t over interior orders, with t the subgroup count at that order. | [`Subgroups.certificate_bound`](LatticeStagePrices/Subgroups.lean) |
+| subgroup-optimum | Some nonempty price set within the subgroup bound attains half the least realized width as its worst margin. No nonempty finite competitor improves this value. | [`Subgroups.optimal_prices`](LatticeStagePrices/Subgroups.lean) |
+| subgroup-hits | A price set of size at most the subgroup bound hits every realized open interval. | [`Subgroups.finite_prices`](LatticeStagePrices/Subgroups.lean) |
+| subgroup-exposure | A single list within the subgroup bound achieves both unique minimization in each realization and the largest possible worst signed margin, half the least realized width. | [`Subgroups.exposing_prices`](LatticeStagePrices.lean) |

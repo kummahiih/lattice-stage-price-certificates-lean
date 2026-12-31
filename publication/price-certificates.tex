@@ -66,7 +66,7 @@ Finite price certificates for\\canonical lattice stages\par}
 \noindent{\large Pauli Rikula}\enspace{\small\color{graytext}Independent Researcher}\par
 \vspace{14pt}
 \noindent\textbf{\color{ink}Abstract.}\enspace
-The indices of all coordinate sections of an integer lattice can force a given subspace to occur in its canonical filtration even when no single price per dimension exposes that subspace in every realization. We determine the shortest list of prices that works across the entire family. Each rectangle in an exact compatibility cover gives a pair of worst endpoints attained in one realization. These pairs preserve the worst value of every objective that improves when the price interval expands. For a forced stage, the minimum list size equals the largest number of disjoint open intervals in the reduced family. The best worst-case clearance is half the joint slope gap. We give bounds depending only on the order of the finite abelian boundary, and in prime exponent only on the field and the connectivity. In a known example, two prices suffice although exact compatibility needs 81 rectangles. Lean proofs cover the abstract price test, reduction, interval optimization and finite table bound.
+Different integer lattices can have the same indices on every coordinate section. A given subspace can be a canonical stage in all of them even when no single price per dimension exposes it throughout the family. We determine the minimum number of prices needed. The key condition is joint attainment of the worst left and right slopes on each feasible pair. Under this condition a compatibility cover preserves exactly which price lists work and their worst margins. A shortest list has the same size as a largest family of feasible pairs with a failed cross comparison between any two. The best worst margin is half the least slope gap. We also determine the fewest prices attaining that margin. For arbitrary finite abelian quotients we bound both list sizes solely in terms of the boundary order. An example needs 81 rectangles for compatibility and just two prices. Lean proofs cover the abstract price tests, both optimization problems and the subgroup matching bound under explicit hypotheses.
 
 \section{What can one certify from the readings?}\label{intro}
 Imagine a grid of integer points with some points removed. The remaining points form a lattice if they are all integer combinations of a fixed list of independent vectors. We ask how densely these points lie along lines, in planes and in higher dimensional subspaces. Dense directions can run diagonally across the grid.
@@ -74,9 +74,9 @@ Imagine a grid of integer points with some points removed. The remaining points 
 Suppose we can count how many classes of grid points remain distinct modulo the lattice on each choice of coordinate axes. These counts are the \emph{readings}. Several different lattices may give exactly the same readings. Each such lattice is a \emph{realization}. Can we still identify a plane that has a distinguished place in the geometry of every realization?
 
 \lead{The test}
-A section is the set of lattice points in a subspace. Its cost is the logarithm of the volume of one fundamental cell within that subspace. Give the section a reward of $\lambda$ for each dimension and subtract its cost. As the price $\lambda$ rises, the sections that win outright form a nested sequence, the \emph{canonical filtration}. Each winner is a \emph{stage}. We say that its winning price \emph{exposes} it. The comparison includes every subspace spanned by lattice points.
+A section is the set of lattice points in a subspace. Its cost is the logarithm of the volume of one fundamental cell within that subspace. Use logarithms to base two. Give the section a reward of $\lambda$ for each dimension and subtract its cost. As the price $\lambda$ rises, the sections that win outright form a nested sequence, the \emph{canonical filtration}. Each winner is a \emph{stage}. We say that its winning price \emph{exposes} it. The comparison includes every subspace spanned by lattice points.
 
-For example, consider the rectangular lattice with basis $(1,0),(0,4)$. Its shortest line has spacing one. Its plane has cell area four. With logarithms to base two, the scores to maximize for the origin, the horizontal line and the plane are $0,\lambda,2\lambda-2$. Every other line has greater spacing. Thus the horizontal line wins exactly for $0<\lambda<2$. The endpoints are ties.
+For example, consider the rectangular lattice with basis $(1,0),(0,4)$. Its shortest line has spacing one. Its plane has cell area four. The scores to maximize for the origin, the horizontal line and the plane are $0,\lambda,2\lambda-2$. Every other line has greater spacing. Thus the horizontal line wins exactly for $0<\lambda<2$. The endpoints are ties.
 
 \newpage
 \subsection{One price or a list?}
@@ -98,13 +98,54 @@ A coordinate span is \emph{forced} when it is a stage in every realization. In o
 
 We seek a list chosen once from the readings and the metric. Each realization must admit at least one price on the list. We also ask how far that price can stay from a tie. The diagram is an interval example. Section~\ref{examples} gives actual integer lattices with this behavior.
 
-\lead{Main result}
-Split the axes into a proposed stage and the remaining coordinates. A candidate on the first side sets the price at which the stage starts winning. A candidate on the other side sets the price at which it stops winning. A \emph{rectangle} consists of two lists of candidates for which every left choice can occur with every right choice. Within a rectangle the latest start and earliest stop occur together. Consequently we may replace all realized intervals by one interval per rectangle and retain the exact answer for every proposed price list.
+\lead{What makes the problem finite}
+A left record $x$ describes the section in the proposed subspace. A right record $y$ describes the projection onto the remaining directions. A pair is \emph{feasible} if a single lattice has those records. The left record sets a worst opening price $a(x)$ and the right one a worst closing price $b(y)$. The theorem below states exactly how these numbers must relate to the prices of individual realizations.
 
-Theorem~\ref{menu} proves the reduction and gives the optimal list size. Theorem~\ref{abelian} bounds it by a function of one integer determined by the readings. Corollary~\ref{primebound} gives the field bounds. The prices themselves can depend on the metric. Neither the number of ambient coordinates nor the number of realizations occurs in these bounds.
+\begin{thm}[Exact price test]\label{early}
+Let $\Gamma\subseteq\cA\times\cB$ be a nonempty finite set of feasible pairs. Fix real scores $a(x)$ and $b(y)$ on the two sides. Each realization $N$ lies above one pair $(x,y)$ and has strict prices $(a_N,b_N)$. Assume
+\[
+ a_N\le a(x),\qquad b(y)\le b_N,
+ \qquad\text{with both equalities together attainable on each pair.}
+\]
+Suppose $a(x)<b(y)$ on every feasible pair. Then a finite list works for all realizations exactly when it meets $(a(x),b(y))$ for every $(x,y)\in\Gamma$. Its minimum possible size is
+\[
+ \tau=\max\{\,|D|:D\subseteq\Gamma\text{ passes the pairwise test below}\,\}.
+\]
+For any distinct $(x,y),(x',y')\in D$, at least one cross comparison fails,
+\[
+ b(y)\le a(x')\quad\text{or}\quad b(y')\le a(x).
+\]
+\end{thm}
+\begin{proof}
+Joint attainment makes each indicated interval necessary. Containment makes the list sufficient. Two such intervals are disjoint exactly when the cross test holds. Apply Gallai's interval theorem \cite[Satz~I]{gallai}. Section~\ref{prices} gives a constructive proof, including endpoint ties.
+\end{proof}
 
-\lead{Earlier results and the additional step}
-The coordinate information identity and polygon comparison come from \cite{I}, called Paper~I. The gluing theorem and the example with no common price come from \cite{II}, called Paper~II. The relation on projective classes, its cover bounds and the scalar rectangle optimization come from \cite{III}, called Paper~III. Here we retain the two endpoints of each rectangle, prove that the resulting list problem is exact, and transfer the finite coloring argument to arbitrary finite abelian boundaries. Sections~\ref{implications} and \ref{verify} state the implications and the scope of the Lean proofs.
+\lead{Checking a proposed answer}
+In the figure, cases A and B have disjoint intervals. They prove that one price cannot suffice. The two displayed prices prove that two suffice. Theorem~\ref{early} gives this kind of two-sided certificate using only pairs of records. One may check the lower bound without checking every possible price.
+
+\newpage
+\subsection{How many prices can the boundary require?}
+For a full-rank subgroup $N$ of the integer grid $\Z^E$, let $n(A)$ count the classes modulo $N$ represented by vectors supported on the coordinates in $A$. Take a nonempty family of \emph{all} lattices with the same labeled counts. Fix the inner product once and split the coordinates into two nonempty parts $S,T$. The classes of grid points having both a representative supported on $S$ and a representative supported on $T$ form a finite abelian group. We call it the boundary. Its order is the integer
+\[
+ h=\frac{n(S)n(T)}{n(E)}.
+\]
+The readings determine this number even if the group structure is unknown.
+
+\begin{thm}[Bound from the readings]\label{earlyab}
+Suppose the coordinate span of $S$ is a stage in every realization. For each abelian group $H$ of order $h$, let $t_j(H)$ count its subgroups of order $j$. One can choose at most
+\[
+ B_{\rm ab}(h)=\sum_{[H]:\,|H|=h}
+ \prod_{\substack{j\mid h\\1<j<h}}\bigl(1+t_j(H)\bigr)^{t_j(H)}
+\]
+prices so that every realization has a winning price on the list. The sum takes one representative of each isomorphism class. An empty product equals one. The same size bound permits the best possible worst clearance, half the least width of a realized price interval.
+\end{thm}
+Here clearance means the distance from the nearer endpoint for the best available price in a realization, minimized over realizations. A shortest list and a shortest list with optimal clearance can have different sizes.
+
+\lead{Proof and reading guide}
+Section~\ref{settings} shows that all competing subspaces give just two endpoint slopes. Section~\ref{glue} proves joint attainment by gluing the two sides. In Section~\ref{prices} we color the subgroups of each possible boundary to record which intersection counts they must report. Two independent tests of the same coloring describe a rectangle of feasible pairs. One midpoint per nonempty rectangle proves Theorem~\ref{earlyab} by Theorem~\ref{abelian}. Neither the ambient dimension nor the number of realizations appears in the bound. The numerical prices depend on the metric.
+
+\lead{Relation to the three preceding papers}
+Paper~I \cite{I} connects persistent information with section indices and the canonical polygon. Paper~II \cite{II} gives the gluing criterion and an example with no common price. Paper~III \cite{III} studies compatible representation classes over a prime field. Its scalar optimization takes one gap per rectangle. Here we retain both endpoints, which determine all successful lists and all clearance thresholds. The subgroup argument extends the counting method beyond vector spaces. The proof of the price test needs no matroid theory. Readers interested only in that test can go directly to Section~\ref{prices}.
 
 \newpage
 \section{From a grid to a canonical filtration}\label{settings}
@@ -451,7 +492,7 @@ Write $\cR(L)$ for the classes of labeled representations modulo row operations 
  \Gamma=\im\big(\cR(M)\to\cR(L)\times\cR(R)\big)
  \quad\text{has projections }\cA,\cB .
 \]
-Only the projections are separately extendable. The sets $\cA,\cB$ may be smaller than the full minor spaces. Free combination means $\Gamma=\cA\times\cB$. The projective relation differs from the relation on trace records. A class can admit multiple boundary embeddings.
+The two projections consist exactly of the separately extendable classes. The sets $\cA,\cB$ may be smaller than the full minor spaces. Free combination means $\Gamma=\cA\times\cB$. The projective relation differs from the relation on trace records. A class can admit multiple boundary embeddings.
 
 For $x=[X]$ on $L$, $y=[Y]$ on $R$, define
 \begin{equation}\label{class}
@@ -533,7 +574,7 @@ We can now separate price selection from its geometric origin. Let $\Gamma\subse
  a_N\le a(x),\qquad b_N\ge b(y),\qquad
  \text{each edge has a realization attaining both equalities}.
 \end{equation}
-This last clause is essential. Theorem~\ref{gluing} proves it for boundary records, and the independent rescalings in \eqref{class} prove it for projective classes.
+This last clause is essential. Take one edge with two realizations having intervals $(0,1)$ and $(2,3)$. Their separate adverse endpoints are $2$ and $1$. Combining them would report an empty interval even though the prices $1/2$ and $5/2$ suffice. No realization has the pair $(2,1)$. Theorem~\ref{gluing} proves it for boundary records, and the independent rescalings in \eqref{class} prove it for projective classes.
 
 Take any finite exact cover $\Gamma=\bigcup_{\omega\in\Omega}A_\omega\times B_\omega$ by nonempty rectangles. In \eqref{factorization} use $A_\omega=\{x:\omega\in\Phi(x)\}$ and $B_\omega=\{y:\omega\in\Psi(y)\}$, discarding a product if \emph{either} factor is empty. Set
 \[
@@ -560,7 +601,7 @@ The left minimum is attained even for an infinite family of realizations.
 \begin{proof}
 Take a left maximizer and a right minimizer in the same rectangle. They form an edge, so some realization attains the two endpoints together. Conversely, for any realization choose a rectangle containing its edge. Then $a_N\le l_\omega$ and $u_\omega\le b_N$. Monotonicity gives one inequality and attainment gives the other.
 \end{proof}
-\newpage
+\Needspace{24\baselineskip}
 \begin{thm}[Exact reduction of price selection]\label{menu}
 Under \eqref{tight} the following conclusions hold.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
@@ -569,7 +610,7 @@ Under \eqref{tight} the following conclusions hold.
  \boxed{\displaystyle\JJ=\min_\omega
  \left(\min_{y\in B_\omega}b(y)-\max_{x\in A_\omega}a(x)\right).}
 \end{equation}
-Every $I_\omega$ is realized, and every $I_N$ contains some $I_\omega$.
+Every rectangle pair is realized, and every realized pair enlarges some rectangle pair. The two families have the same minimal pairs for the order $(l,u)\preceq(l',u')$ defined by $l'\le l$ and $u\le u'$.
 \item For every finite nonempty price list,
 \begin{equation}\label{priceclear}
  c(\mathcal P)=\min_\omega\max_{\lambda\in\mathcal P}
@@ -590,9 +631,9 @@ Choose the two extreme classes in one rectangle. Their pair is an edge because t
 \[
  a_N\le a(x)\le l_\omega,\qquad b_N\ge b(y)\ge u_\omega .
 \]
-This proves (i) even for reversed endpoints. It also proves (ii), since for each price both distances can only increase when the left endpoint decreases and the right endpoint increases. The midpoint gives half the width in its own rectangle. No list can do better in a realization attaining the least width.
+For clarity, let $R$ be the set of rectangle pairs and $D$ the set of realized pairs. We have $R\subseteq D$ and each $d\in D$ has some $r\in R$ below it. A minimal $d$ must equal this $r$. If a minimal $r$ in $R$ had a strictly smaller $d$ in $D$, the rectangle below $d$ would contradict minimality in $R$. This proves (i) even for reversed endpoints. It also proves (ii), since for each price both distances can only increase when the left endpoint decreases and the right endpoint increases. The midpoint gives half the width in its own rectangle. No list can do better in a realization attaining the least width.
 
-For (iii), hitting all actual intervals is necessary for success and equivalent to hitting the rectangle intervals by (i). The two directions in (i) also prove the assertion about minimal intervals. For a direct proof of the interval min--max theorem, take the smallest right endpoint $u$ remaining. Among all remaining intervals starting strictly before $u$, let $l$ be the largest left endpoint. Choose any point of $(l,u)$ and remove the intervals it hits. These are precisely the intervals starting before $u$. Mark one interval ending at $u$ and repeat. Every later marked interval begins at or after $u$, so the marks are pairwise disjoint. They require as many prices as were selected, proving optimality. Touching open endpoints give disjoint intervals. This is Gallai's interval theorem, recorded explicitly for open intervals in \cite[Satz~I and footnotes~1--2]{gallai}. Apply the minimal-interval assertion to a minimum rectangle cover for the second inequality in \eqref{counts}. Lastly the intersection of all strict intervals is $(\max_N a_N,\min_N b_N)$.
+For (iii), hitting all actual intervals is necessary for success and equivalent to hitting the rectangle intervals by (i). For nonempty open intervals the order in (i) is inclusion. For a direct proof of the interval min--max theorem, take the smallest right endpoint $u$ remaining. Among all remaining intervals starting strictly before $u$, let $l$ be the largest left endpoint. Choose any point of $(l,u)$ and remove the intervals it hits. These are precisely the intervals starting before $u$. Mark one interval ending at $u$ and repeat. Every later marked interval begins at or after $u$, so the marks are pairwise disjoint. They require as many prices as were selected, proving optimality. Touching open endpoints give disjoint intervals. This is Gallai's interval theorem, recorded explicitly for open intervals in \cite[Satz~I and footnotes~1--2]{gallai}. Apply the minimal-interval assertion to a minimum rectangle cover for the second inequality in \eqref{counts}. Lastly the intersection of all strict intervals is $(\max_N a_N,\min_N b_N)$.
 \end{proof}
 
 \begin{cor}[Field and connectivity bound]\label{primebound}
@@ -611,14 +652,72 @@ Within these bounds a list can attain worst clearance $\JJ/2$.
 Take the midpoints for a minimum cover in Theorem~\ref{menu}. Apply Section~\ref{forcing} and the bounds of Section~\ref{matroids}.
 \end{proof}
 
-\subsection{What exactly does a price certify?}\label{tolerance}
-Let $\mathcal T=\{(x,y):a(x)<b(y)\}$ on the retained projections. For a forced cut, $\Gamma\subseteq\mathcal T$. The minimum price number is exactly the least number of rectangles \emph{inside $\mathcal T$} whose union contains $\Gamma$. Indeed a price gives the rectangle
-$\{x:a(x)<\lambda\}\times\{y:\lambda<b(y)\}$. Conversely any nonempty rectangle contained in $\mathcal T$ has $\max a<\min b$ on its two sides, and a price in between covers it. The equivalence to realized intervals uses \eqref{tight}. Such a rectangle can include incompatible pairs. This is why a short price list may convey much less than an exact compatibility certificate.
+\subsection{Two different rectangle problems}\label{tolerance}
+Write $\mathcal T=\{(x,y):a(x)<b(y)\}$ on the retained projections. For a forced cut, $\Gamma\subseteq\mathcal T$. To certify compatibility, a rectangle must be contained in $\Gamma$. To certify a price on a pair already known to be feasible, the rectangle may contain any pairs of $\mathcal T$. This is a covering problem with required entries $\Gamma$, forbidden entries $\mathcal T^c$ and unrestricted entries $\mathcal T\setminus\Gamma$.
 
-For a required strict clearance greater than $\eta\ge0$, replace each interval by $(l_\omega+\eta,u_\omega-\eta)$. Feasibility is exactly $2\eta<\JJ$, and the same greedy procedure gives the minimum size at that tolerance. For clearance \emph{at least} $\JJ/2$ use the closed intervals $[l_\omega+\JJ/2,u_\omega-\JJ/2]$. Choosing the least remaining right endpoint at each step gives the smallest list attaining optimal clearance, by the same disjointness proof. If the prices themselves incur error at most $\eta$, the midpoint list has remaining clearance at least $\JJ/2-\eta$. Neither midpoint construction nor greedy selection identifies which price succeeds for a latent realization. Without additional data, a rule returning just one price from the common readings succeeds universally exactly when $\SSep>0$.
+\begin{thm}[A matching upper and lower certificate]\label{conflict}
+Assume \eqref{tight} and $\JJ>0$. For a nonnegative integer $n$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item At most $n$ prices suffice in all realizations.
+\item At most $n$ rectangles contained in $\mathcal T$ cover $\Gamma$.
+\item Every $D\subseteq\Gamma$ passing the pairwise test of Theorem~\ref{early} has at most $n$ elements.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+A price $\lambda$ gives the rectangle
+$\{x:a(x)<\lambda\}\times\{y:\lambda<b(y)\}$. Conversely, in any nonempty rectangle $A\times B\subseteq\mathcal T$, taking the two extrema gives $\max_A a<\min_B b$. Any intervening price works on that rectangle. Discard empty rectangles. Joint attainment transfers both statements to realized intervals.
 
+A rectangle in $\mathcal T$ cannot contain two members of $D$ because it also contains both cross pairs. For the reverse bound apply the greedy proof of Theorem~\ref{menu} directly to the intervals $(a(x),b(y))$ of the edges. Two intervals overlap exactly when each opening is strictly before the other closing. The edges of the marked disjoint intervals therefore pass the pairwise test and give a lower certificate of exactly the size of the constructed list.
+\end{proof}
+
+\lead{What comes from classical covering theory}
+In communication complexity a \emph{fooling set} is a set of required entries of which no two can be covered together. The standard argument gives a lower bound \cite[\S4.2.5 and Props.~5.2--5.3]{rough}. Here the bound is exact because each pair can be assigned a real interval and the cross test says exactly that two intervals are disjoint. The interval equality itself is Gallai's theorem. Hajnal and Sur\'anyi \cite[p.~113, Satz~I and notes~1--2]{gallai} allow open and closed endpoints. The role of the lattice argument is to prove that these particular intervals, obtained by optimizing two different records, actually occur. The admissible rectangles depend on the objective, so the sharp bound on exact covers in Theorem~\ref{sharp} does not give a sharp lower bound for prices.
+
+\newpage
+\subsection{The shortest list at maximum clearance}\label{robust}
+Strict exposure and optimal clearance impose different tests at the endpoints. Write $g=\JJ$ and let $\tau_*$ denote the least size of a nonempty list attaining the largest possible signed clearance.
+
+\begin{thm}[Optimal clearance budget]\label{closed}
+Under \eqref{tight}, for each retained rectangle form the closed interval
+\[
+ K_\omega=[l_\omega+g/2,\,u_\omega-g/2].
+\]
+Then $\tau_*$ equals the largest number of pairwise disjoint $K_\omega$. Every rectangle of minimum width forces its midpoint into every optimal list. For $g>0$ the two budgets satisfy
+\[
+ \tau\le\tau_*\le\bc(\Gamma).
+\]
+\end{thm}
+\begin{proof}
+By \eqref{priceclear}, a nonempty list has clearance at least $\eta$ exactly when it meets every $[l_\omega+\eta,u_\omega-\eta]$. At $\eta=g/2$ these intervals are nonempty, and a rectangle of width $g$ gives a singleton. The upper bound on clearance in Theorem~\ref{menu} makes this the desired optimum.
+
+Choose a least remaining right endpoint, mark an interval ending there and remove all intervals that contain the chosen point. The remaining intervals begin strictly to its right. This gives a hitting set and a disjoint family of equal size, proving the formula including singleton and touching cases. A positive clearance gives strict exposure. For the upper bound take one midpoint per rectangle in a minimum exact cover.
+\end{proof}
+
+The closed test remains valid for $g\le0$ as an optimization of signed margins. For a \emph{strict} margin greater than $\eta$, the trimmed intervals are open. Feasibility is equivalent to $2\eta<g$, and the open-interval proof gives the minimum size at that tolerance. If a price can move by at most $\eta\ge0$, the midpoint list retains clearance at least $g/2-\eta$. Neither construction identifies the successful price of a latent realization. Without more data, a rule returning one price from the common readings succeeds universally exactly when $\SSep>0$.
+
+\lead{Why the two budgets differ}
+For the two open intervals $(0,4)$ and $(3,7)$ the price $3.5$ alone works. Its clearance $0.5$ is the best possible for a single price since the intersection has length one. The least width is four. Trimming by two leaves the singletons $\{2\}$ and $\{5\}$. Every list with optimal clearance must contain both points. This example concerns the interval problem alone.
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=.69cm,every node/.style={font=\small}]
+\draw[graytext,->] (-.35,0)--(7.7,0) node[right] {$\lambda$};
+\foreach \x in {0,...,7}{\draw[graytext] (\x,.06)--(\x,-.06) node[below] {\x};}
+\fill[teal!9] (3,.15) rectangle (4,3);
+\draw[teal,line width=1.3pt] (0,2.4)--(4,2.4);
+\draw[gold,line width=1.3pt] (3,1)--(7,1);
+\foreach \x/\y/\clr in {0/2.4/teal,4/2.4/teal,3/1/gold,7/1/gold}
+ \draw[\clr,fill=white,thick] (\x,\y) circle(2.6pt);
+\draw[dashed,ink] (3.5,.1)--(3.5,3.05) node[above] {best single price};
+\foreach \x/\y/\clr in {2/2.4/teal,5/1/gold}{
+ \draw[\clr,dotted] (\x,.08)--(\x,\y);
+ \fill[\clr] (\x,\y) circle(2.7pt);}
+\end{tikzpicture}\par
+\small\color{graytext}The overlap admits one price. The two solid points give the best clearance.
+\end{center}
+
+\newpage
 \subsection{Independent tests on finite tables}\label{general}
-Here is a way to construct the rectangles themselves. It isolates the common counting argument behind subgroups and subspaces. All sets in this construction are finite. There can be several possible boundary types, indexed by $h$. Fix one type for now. At each level $i$ there is a set of left probes, a set of $s_i$ possible positions and a prescribed report for every probe. A report can be the entire row of answers to all right probes. Let $d_i$ be the number of distinct prescribed reports at that level.
+Here is a way to construct the rectangles themselves. It isolates the common counting argument behind subgroups and subspaces. All sets in this construction are finite. There can be several possible boundary types, indexed by $\alpha$. Fix one type for now. At each level $i$ there is a set of left probes, a set of $s_i$ possible positions and a prescribed report for every probe. A report can be the entire row of answers to all right probes. Let $d_i$ be the number of distinct prescribed reports at that level.
 
 A left candidate $x$ admits certain placements of its probes into the positions. A right candidate $y$ admits certain assignments of reports to the positions. Local rules may couple all levels on a side. The two candidates are compatible for this type if there is one allowed placement and one allowed assignment giving each probe its prescribed report. We assume each prescribed report name occurs and distinct names denote distinct reports.
 
@@ -629,39 +728,48 @@ Color each position by a prescribed report name at its level or leave it blank. 
 In a joint solution, two probes sent to the same position must prescribe the same report. Color the occupied positions accordingly and leave the rest blank. Both candidates accept. Conversely, combine two witnesses for the same coloring. On every occupied position the right report equals the required left report. This works simultaneously over the whole table.
 \end{proof}
 
-The unfiltered number of colorings is $\prod_i(1+d_i)^{s_i}$. Left acceptance requires an injection of report names into positions at each level, by choosing a representative probe of each name and taking its position. Discard a type as soon as any such injection is impossible. For each remaining type $h$ write $s_{hi}$ for its number of positions at level $i$.
+The unfiltered number of colorings is $\prod_i(1+d_i)^{s_i}$. Left acceptance requires an injection of report names into positions at each level, by choosing a representative probe of each name and taking its position. Discard a type as soon as any such injection is impossible. For each remaining type $\alpha$ write $s_{\alpha i}$ for its number of positions at level $i$.
 
 \begin{cor}[From finite tables to prices]\label{transfer}
 Suppose an edge exists exactly when some boundary type admits a joint solution. Use the attainment hypotheses \eqref{tight}. For every type keep only colorings accepted on both sides. The resulting tagged colorings give an exact cover of size at most
 \[
-  \sum_h\prod_i(1+s_{hi})^{s_{hi}} .
+  \sum_\alpha\prod_i(1+s_{\alpha i})^{s_{\alpha i}} .
 \]
 There is a nonempty list within this bound with worst signed clearance $\JJ/2$. If every realization has a nonempty strict interval, the list exposes the stage in every realization.
 \end{cor}
 \begin{proof}
-Use a common type and a common coloring as one index. Lemma~\ref{color} gives exactness in both directions. Each retained type has $d_i\le s_{hi}$. Count the colorings and apply Theorem~\ref{menu} to the resulting nonempty rectangles. Removing duplicate midpoint prices cannot increase the list size.
+Use a common type and a common coloring as one index. Lemma~\ref{color} gives exactness in both directions. Each retained type has $d_i\le s_{\alpha i}$. Count the colorings and apply Theorem~\ref{menu} to the resulting nonempty rectangles. Removing duplicate midpoint prices cannot increase the list size.
 \end{proof}
 
-\subsection{The bound for a finite abelian boundary}
-The following relation is the one on records in Section~\ref{glue}. One type means one choice of isomorphism class for the common subgroup. For a finite abelian group $H$ its order is its number of elements. The positive integer $h=c(S,T)$ below is that order.
+\lead{What the certificate must remember}
+A color stores a whole row of answers. It is enough to remember one row per occupied position, even when many probes share it. A certificate containing only separate answers at each level would permit a different placement at every level. For instance, in the subgroup application the same isomorphism must transport every trace. The admissibility test on each side enforces this requirement before a coloring is accepted.
+
+\newpage
+\subsection{A bound for arbitrary finite abelian boundaries}\label{absec}
+We now apply the table argument to actual subgroups. The two sides of the relation are the records in Section~\ref{glue}. In particular, records remember all traces up to one isomorphism. The group type is itself part of a certificate. No vector space structure or common prime is needed.
 
 \begin{thm}[Subgroup certificates]\label{abelian}
-For each abelian group $H$ of order $h$ let $t_j(H)$ be the number of its subgroups of order $j$. For any realizable table, the record relation has an exact rectangle cover of size at most
+Fix a realizable table of indices, a cut and its boundary order $h=c(S,T)$. Let $\mathcal H$ contain one representative of each possible right boundary up to isomorphism. For $H\in\mathcal H$ put $t_j(H)=|\{U\le H:|U|=j\}|$. The record relation has an exact rectangle cover of size at most
 \begin{equation}\label{hbound}
- B_{\rm ab}(h)=\sum_{[H]:\,|H|=h}
+ B(\mathcal H)=\sum_{H\in\mathcal H}
  \ \prod_{\substack{j\mid h\\1<j<h}}
- (1+t_j(H))^{t_j(H)} ,
+ (1+t_j(H))^{t_j(H)} .
 \end{equation}
-where the sum is over abelian isomorphism types. Consequently a forced cut admits a list of at most $B_{\rm ab}(h)$ prices attaining optimal worst clearance. In particular the bound depends only on the amount $\log h$ of shared character information.
+One list within this bound attains clearance $\JJ/2$. If the stage is forced, it exposes the stage throughout the family. In particular $\tau\le\tau_*\le B_{\rm ab}(h)$, taking all abelian types of order $h$.
 \end{thm}
 \begin{proof}
-Group the left subsets $A$ by their entire row $(c(A,B))_{B\subseteq T}$. A type has order $j=c(A,T)$. Fix a candidate group $H$. In a joint witness equal left trace subgroups imply equal row types. Thus if there are more than $t_j(H)$ types of order $j$, discard $H$. For orders $1$ and $h$ the trace is fixed and its color is forced, including the case $h=1$.
+Fix $H$. For each $A\subseteq S$ the required row is the vector $(c(A,B))_{B\subseteq T}$ and its order is $j=c(A,T)$. The right trace $Y_B$ has prescribed order $c(S,B)$. A trivial left trace always gives the constant row one. A left trace of order $h$ is the entire boundary and gives $c(S,B)$ at column $B$. Realizability guarantees these equalities in the table. The two rules agree if $h=1$. We can therefore omit both orders while still requiring an isomorphism of boundaries.
 
-For each remaining order color every subgroup of $H$ by a row type of that order or an unused symbol. The certificate consists of the group and all its colors. A left record accepts if some identification of its boundary with $H$ takes every trace to a subgroup of its type. A right record accepts if some identification with $H$ makes every right trace $Y_B$ meet every colored subgroup in the size prescribed by that color's $B$ entry. In both tests the identification is simultaneous. A joint witness colors just the occupied subgroups by their well-defined types. Conversely, composing the left identification with the inverse right identification gives \eqref{matching}. The products of acceptance sets are therefore an exact cover. Counting choices gives \eqref{hbound}. Apply Theorems~\ref{gluing} and \ref{menu}.
+At an interior order $j$, the positions are the subgroups $U\le H$ of order $j$. For any one identification on the right, the report of $U$ is the full row of intersection sizes with the transported right traces. Thus two left traces occupying the same position must prescribe identical rows. If there are more than $t_j(H)$ distinct rows at any level, discard the whole group type.
+
+Color each position by a row of its order or leave it blank. A left record accepts if some isomorphism $\alpha:H_1\to H$ carries every retained trace to a position of its prescribed color. A right record accepts if some isomorphism $\beta:H_2\to H$ makes every colored position report its color. Both identifications must work across all levels at once.
+
+If $\sigma$ satisfies \eqref{matching}, choose $\beta$ and take $\alpha=\beta\sigma$. Color just the occupied positions, which have well-defined reports by preservation of intersections. Conversely, if both tests pass, $\beta^{-1}\alpha$ realizes the prescribed intersection sizes, including the omitted orders. This proves an exact cover. Counting colors gives \eqref{hbound}. Theorem~\ref{gluing} supplies joint attainment, so Theorems~\ref{menu} and \ref{closed} give the price assertions. There are finitely many group types of order $h$, since there are finitely many multiplication tables on $h$ elements. This completes the proof of Theorem~\ref{earlyab}.
 \end{proof}
 
-Restrict the sum to possible boundary types. A cyclic component needs only one certificate. Bounds for primary components multiply since isomorphisms and intersection orders split prime by prime. For an elementary boundary of dimension $k$, $t_{p^i}=g_i$, recovering the coarse product. This transfer of the coloring proof makes no sharpness claim.
+For a cyclic group the unique subgroup of each possible order permits one certificate. For an elementary abelian group of dimension $k$, the subgroups of order $p^i$ are the $i$-dimensional subspaces. Thus $t_{p^i}=g_i$, recovering the coarse product of Paper~III at this boundary. For mixed orders the tests can also be separated into primary components, since isomorphisms and intersection orders split prime by prime. These counting bounds make no claim of sharpness for the price budget.
 
+\newpage
 \section{When compatibility changes the geometry}\label{examples}
 \subsection{Two prices and eighty-one rectangles}
 Use the standard Euclidean metric in II, Theorem~7. For a prime $p\ge5$ and integer $q\ge1$ put four labeled classes of sizes $q(1,2,3,3)$ on $S$ and $q(1,3,2,3)$ on $T$. Choose four distinct ordered lines in $\F^2$. Embed the plane into $\F^T$ by nonzero forms whose kernels are the lines of the indicated labels. Take the standard basis as the $T$ generators and arbitrary nonzero vectors on the corresponding embedded lines as the $S$ generators. This gives $k=2$.
@@ -680,7 +788,12 @@ At $p=83,q=14$ we have $35q^2=6860<6889=p^2$ and $p^4=47458321<48404160=1260q^4$
  \bigl(\log(p/U_*),\log L_*\bigr),\qquad
  \bigl(\log(p/L_*),\log U_*\bigr).
 \]
-They are disjoint, and the remaining optimized interval contains both. Theorem~\ref{menu} now gives $\tau=2$ while $\bc(\Gamma)=81$. This settles the logical issue behind independent optimization. The obstruction is the simultaneous requirement on the two worst shapes, and persists after optimization over all positive ranks.
+They are disjoint, and the remaining optimized interval contains both. Theorem~\ref{menu} now gives $\tau=2$ while $\bc(\Gamma)=81$. Either narrow interval admits many strict prices. Both have width $\JJ$, so Theorem~\ref{closed} forces their two midpoints
+\[
+ \lambda_-=\tfrac12\log(pL_*/U_*),\qquad
+ \lambda_+=\tfrac12\log(pU_*/L_*)
+\]
+in any list attaining optimal clearance. Thus $\tau_*=\tau=2$ and the shortest optimal-clearance set is unique, while the shortest strict set is not.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
@@ -695,7 +808,7 @@ They are disjoint, and the remaining optimized interval contains both. Theorem~\
  \fill[ink] (\x,\h) circle(2.5pt);
  \draw[ink,dashed] (\x,-.15)--(\x,1.55);}
 \end{tikzpicture}\par
-\small\color{graytext}Optimized intervals in endpoint order. Dashed lines mark two sufficient prices.
+\small\color{graytext}Optimized intervals in endpoint order. Dashed lines mark the two required midpoints.
 \end{center}
 
 \newpage
@@ -715,7 +828,7 @@ Choose the two target codes from a missing pair, inverting the left Gram matrix.
 In III, \S\S12--14 the left minor is $U_{2,4}$ and the dual right minor is $U_{2,4}\oplus M(K_4)$, with $M(K_4)$ the cycle matroid of the complete graph. The rigid graphic summand fixes the frames so that the variable parameters $x,w$ lie in
 $D_0=\mathbb P^1(\F)\setminus\{\infty,0,1,-1\}$ and compatibility means $x\ne w$. The weighted four-point lemma ensures that some optimum on each side can be taken harmonic. The available harmonic sets are $\{-2,-1/2\}$ and $\{2,1/2\}$, disjoint for $p\ge7$. A pair of optima thus always extends. The conclusion survives arbitrary positive column multiplicities on the two indicated lists, with repetition on the dual side interpreted as series extension on the primal side.
 
-III, Proposition~G gives an exact diagonal test. Some weights separate the gaps exactly when the product of two attainable \emph{entire} minimizing sets misses $\Gamma$. After normalizing the least squared weight to one, an optimizing rank-$r$ integral basis has every maximal minor bounded in absolute value by $p^r$, since $pe_i$ is available and Cauchy--Binet has nonnegative terms. Pivot ratios give finitely many candidate rational spans. Comparing their saturated volumes reduces the attainable-set test to polynomial inequalities. This is a finite decision, without an efficiency bound.
+III, Proposition~G gives an exact diagonal test. Some weights separate the gaps exactly when the product of two attainable \emph{entire} minimizing sets misses $\Gamma$. After normalizing the least squared weight to one, take a saturated basis of rank $r$ achieving the minimum over \emph{all} positive ranks. A vector $pe_i$ on a lightest axis is available, so the normalized volume is at most $p$ and the basis volume at most $p^r$. Each squared maximal minor enters the Cauchy--Binet sum with coefficient at least one. Hence every such minor has absolute value at most $p^r$. Pivot ratios give finitely many candidate rational spans. Comparing their saturated volumes reduces the attainable-set test to polynomial inequalities. This is a finite decision, without an efficiency bound.
 
 \newpage
 \section{Stability and incomplete data}\label{stability}
@@ -732,7 +845,10 @@ Conversely, suppose an observed $X$ realizes a measured vertex of rank $j$ with 
  \widetilde\gamma>2L+4\eps\quad\Longrightarrow\quad
  X\text{ is a full stage}.
 \]
-Indeed the measured hull $\widetilde P$ differs from $P_{\Obs}$ by at most $\eps$ by convex combinations. Thus $P\ge\widetilde P-L-\eps$ and $C(X)\le\widetilde P(j)+\eps$. The second difference at $j$ of a polygon with integer knots is its slope jump. Hence $P(j-1)+P(j+1)>2C(X)\ge2P(j)$. A different full representative at $j$ would contradict the same-rank bound in Proposition~\ref{restriction}. An unknown $L$ cannot be supplied by simply assuming the coordinate hull is accurate.
+Indeed the measured hull $\widetilde P$ differs from $P_{\Obs}$ by at most $\eps$ by convex combinations. Thus $P\ge\widetilde P-L-\eps$ and $C(X)\le\widetilde P(j)+\eps$. The second difference at $j$ of a polygon with integer knots is its slope jump. It follows that the true jump satisfies
+\[
+ \gamma=P(j-1)+P(j+1)-2P(j)>2(C(X)-P(j))\ge0.
+\] A different full representative at $j$ would contradict the same-rank bound in Proposition~\ref{restriction}. An unknown $L$ cannot be supplied by simply assuming the coordinate hull is accurate.
 
 \subsection{Perturbing the observations that define the family}
 A different problem arises when the cost itself is unknown. If each labeled $\EE_J$ has error at most $\eps$, the candidate integer $n(A)$ lies in the interval obtained by exponentiating $\widetilde{\EE}_E-\widetilde{\EE}_{A^c}\pm2\eps$. A single integer in every interval fixes the profile assuming consistency. Otherwise retain all realizable profiles satisfying the \emph{original} error inequalities and any specified modulus. There are finitely many, since the total reading bounds the index. This also handles missing labels if an index bound is available. Assume at least one profile remains. If each has $\JJ>0$, the cut is forced. For a price list take the union of their minimal interval families and apply Theorem~\ref{menu} again. The sum of the individual bounds suffices. A single fixed-table bound is not justified by this union argument.
@@ -798,7 +914,7 @@ Requiring only that every coordinate vertex be forced permits additional slanted
 A single rectangle covering $\Gamma$ exists exactly in the free combination case. A particular cover of a product can split it into smaller rectangles, so its given alphabet need not include a universal symbol. If free combination holds, a forced stage has one common price by \eqref{gaps}. The converse for a fixed metric fails by dilation. In a nonrectangular relation the certificates can vary even when the witnessing price is constant.
 
 \lead{Counting communication}
-Assume the rank data, field and test are public and each side is given its own projective class. A prover can announce a common index in $\lceil\log|\Omega|\rceil$ bits. Each party checks its own membership. Conversely, for any deterministic local checks with a fixed-length shared witness, each accepted string defines a rectangle. Soundness requires containment in $\Gamma$, and completeness requires a cover. Thus the minimum witness length in this convention is $\lceil\log\bc(\Gamma)\rceil$, the standard nondeterministic rectangle-cover argument \cite[\S5.2]{rough}. It counts witness bits only. Party responses, representation input length, precision of real prices and local computation are separate costs. A deterministic summary of $x$ for every opposite query must distinguish all distinct neighborhoods, and the neighborhood itself suffices. Theorem~\ref{cert} gives at most $2^{|\Omega|}$ neighborhoods on either side.
+Assume the rank data, field and test are public and each side is given its own projective class. A prover can announce a common index in $\lceil\log|\Omega|\rceil$ bits. Each party checks its own membership. Conversely, for any deterministic local checks with a fixed-length shared witness, each accepted string defines a rectangle. Soundness requires containment in $\Gamma$, and completeness requires a cover. Thus the minimum witness length in this convention is $\lceil\log\bc(\Gamma)\rceil$, the rectangle-cover argument of \cite[Props.~5.2--5.3]{rough} with only witness bits counted. The cited protocol also counts the final communication between the parties. Party responses, representation input length, precision of real prices and local computation are separate costs. A deterministic summary of $x$ for every opposite query must distinguish all distinct neighborhoods, and the neighborhood itself suffices. Theorem~\ref{cert} gives at most $2^{|\Omega|}$ neighborhoods on either side.
 
 A list index needs only $\lceil\log\tau\rceil$ bits when the list is public and a successful index is known to the sender. It certifies a price subject to a promise of compatibility. It need not certify compatibility itself. The entropy $\log h=k\log p$ in prime exponent bounds the interface indirectly through Theorem~\ref{abelian}. It is not a communication length. For example, two split parallel pairs give a unique class at $k=2$, while the matching of Section~\ref{rigid} at the same $p,k$ can require $(p-2)!$ rectangles. The latter witness cost can exceed $2\log p$. Appending independent one-sided coordinates preserves the boundary but can change the total predictive information. With arbitrary diagonal lengths one may append orthogonal unit-index axes of successively larger lengths to create arbitrarily many additional stages without increasing the cut connectivity.
 
@@ -811,9 +927,9 @@ An observer with the labeled readings can test a proposed stage without first de
 A forced stage answers a yes-or-no question about the whole family. A price list gives several ways of witnessing the answer. When two realizations have disjoint intervals, a deterministic rule that sees only their common readings must give the same answer on both. It cannot select one successful price for both. Knowing an accepted rectangle suffices to select its midpoint. Knowing a successful price need not decide whether a pair is compatible.
 
 \lead{How to use a list}
-For each retained rectangle, compute the latest opening and earliest closing. Stop if the opening is at least the closing. The extremal pair then gives a realization where strict exposure fails. Otherwise delete repeated intervals and intervals properly containing another. For the fewest prices use the greedy construction of Theorem~\ref{menu}. For the largest tolerance use the midpoint rule, or apply the closed-interval construction in Section~\ref{tolerance} to reduce its size. A list minimizing the number of prices need not maximize tolerance.
+For each retained rectangle, compute the latest opening and earliest closing. Stop if the opening is at least the closing. The extremal pair then gives a realization where strict exposure fails. Otherwise delete repeated intervals and intervals properly containing another. For the fewest prices use the greedy construction of Theorem~\ref{menu}. For the largest tolerance use the midpoint rule, or apply the closed-interval construction in Section~\ref{robust} to reduce its size. A list minimizing the number of prices need not maximize tolerance.
 
-For example, the intervals $(0,4)$ and $(3,7)$ are both hit by $3.5$. The best single price has clearance $0.5$. The two midpoints $2$ and $5$ have worst clearance $2$. This calculation illustrates the two optimization goals without asserting that these two intervals constitute a lattice family.
+Section~\ref{robust} gives an interval example in which requiring the best clearance doubles the minimum budget. In Section~\ref{examples} both budgets equal two, but the clearance requirement determines the two prices uniquely.
 
 \lead{What is bounded}
 The number of rectangles bounds the number of local optimization pairs needed once their acceptance sets are available. It gives no corresponding bound on the time needed to find every local configuration, optimize over lattice ranks or compare real endpoints exactly. The number of canonical stages is also separate. One can add orthogonal coordinate axes of increasing lengths above all current slopes without enlarging the boundary at a cut that puts the new axes on one side.
@@ -821,10 +937,30 @@ The number of rectangles bounds the number of local optimization pairs needed on
 \lead{What is observed in time}
 The exact information formula uses the law of a source that keeps one hidden coset. A sample path stays inside that coset. Successive time steps do not supply independent samples of the original choice of coset. The price theorem by itself gives no procedure for assigning a unique Euclidean lattice to an arbitrary symbolic sequence.
 
+\newpage
 \section{Formal results and mathematical assumptions}\label{verify}
 The public Lean project is
 \href{https://github.com/kummahiih/lattice-stage-price-certificates-lean}{\texttt{lattice-stage-price-certificates-lean}}.
-The namespace is \texttt{LatticeStagePrices}. The notation below states the interface to the proofs. A mathematical application must supply the objects satisfying that interface. The publication directory contains the passage map, and \texttt{CLAIMS.md} gives the full declaration names. All results listed here also have written proofs in the preceding sections.
+The namespace is \texttt{LatticeStagePrices}. The table lists the main results and the assumptions that enter the formal proofs. The publication directory contains the passage map, and \texttt{CLAIMS.md} gives the full declaration names. All results listed here also have written proofs in the preceding sections.
+
+\subsection{Which theorem does each check support?}
+The table gives the main entry points in the indicated namespace. A statement about subgroups uses actual finite abelian groups and additive isomorphisms. A statement about prices uses real endpoints. The last row joins these statements to a comparison of the original scores.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Written result} & \textbf{Lean declaration and scope}\\
+\midrule
+Section~\ref{settings}, local test & \texttt{Stage.unique\_iff} characterizes strict minimization given the two attained secants.\\
+Theorem~\ref{menu} & \texttt{Model.reduction} and \texttt{Model.shortest\_exposing\_list} use an exact cover and joint attainment.\\
+Theorems~\ref{early} and \ref{conflict} & \texttt{Model.obstruction\_budget} tests every budget on feasible edges, including equality at a cross comparison.\\
+Theorem~\ref{closed} & \texttt{Model.shortest\_optimal\_list} proves the signed version. \texttt{Model.optimal\_exposing\_budget} uses the original scores in the forced case.\\
+Theorem~\ref{abelian} & \texttt{Subgroups.certificate\_iff} and \texttt{Subgroups.certificate\_bound} check matching and count the subgroup colorings.\\
+Theorem~\ref{earlyab} & \texttt{Subgroups.exposing\_prices} gives a bounded list attaining optimal clearance and strict minimization, assuming the subgroup and slope data.\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \subsection{What the proofs take as input}
 The ordered model has an order lattice, a strictly increasing modular real rank and a submodular real cost. At the proposed stage, the two extremal secants exist with witnesses. The score difference satisfies the two-term lower bound in \eqref{margin}. A price minimizes the score at the proposed stage, allowing ties, exactly when it lies in the closed interval. A price makes that stage the unique minimizer exactly when it lies in the open interval.
@@ -842,11 +978,24 @@ With the ordered and compatibility hypotheses together, a list exposes the stage
 
 For finite tables, the common-coloring test is exact. A left acceptance witness embeds the distinct report names into the available positions at each level. The number of colorings for one type, discarding the entire type if any level is impossible, is bounded by the product of the position counts increased by one, each raised to its original count. Taking the union over types gives an exact cover by tagged colorings. Their number is bounded by the sum of those products. With attained edge scores, a list within the tagged bound attains the best possible signed clearance. If every realized interval has positive width, a list within that bound meets every realized open interval.
 
+\subsection{Cross comparisons and closed endpoints}
+For two nonempty edge intervals, a failed cross comparison is equivalent to disjointness. A price budget suffices for the edges exactly when it bounds the size of every pairwise conflicting set of feasible edges. The same test characterizes covers by rectangles inside the threshold relation. Under the ordered hypotheses and forcing, this is also the exact budget test for unique minimization.
+
+For closed intervals, the size of every disjoint family is bounded by the size of any hitting set. A finite family of nonempty closed intervals has a hitting set and a disjoint subfamily of equal size, allowing singletons. A nonempty finite list has clearance at least a given value exactly when it hits all closed intervals trimmed by that value. At half the least width, a shortest optimal list and a largest closed packing have equal size. Thus a price budget allows optimal clearance exactly when it bounds every such packing. For a forced stage this budget test simultaneously guarantees strict exposure and optimal worst clearance over the actual realizations.
+
+\newpage
+\subsection{From subgroups to the original score}
+The subgroup data consist of boundary groups of equal finite order, left traces indexed by proper nontrivial divisors, right traces and a prescribed table of intersection sizes. The supplied representatives cover the isomorphism types of the right boundaries. Transporting both traces through a common isomorphism preserves their intersection order. A single matching isomorphism exists exactly when the two sides can be placed consistently in one representative. Equivalently, both sides accept one tagged subgroup coloring. For finite representatives and finite left probe sets, the number of these codes is bounded by the sum of subgroup products in \eqref{hbound}.
+
+Assume in addition finite record sets and jointly attained scores whose edges are exactly the matching pairs. The subgroup bound permits a list attaining half the least width as its optimal worst signed clearance. For positive widths a list within the bound meets every realized open interval. With the ordered secant laws and forcing, a single list within the subgroup bound both uniquely minimizes the original score in every realization at some listed price and attains optimal worst clearance.
+
 \subsection{Scope of the application}
-The Euclidean construction of the ordered model, the entropy experiment, the quotient and dual volume identities, subgroup gluing, the interpretation of the slots as actual subgroups, and the projective and metric arguments are mathematical proofs or cited results. The formal theorems use their stated consequences as hypotheses. In particular, the Lean project does not independently compute the example with 81 classes or formalize the classification of the plane allocations. The repository records the toolchain, axiom audit and local kernel replay. Certification by an external service is a separate check.
+To apply the last theorem, use the rational subspaces as the ordered domains and take the section costs in the fixed metric. Section~\ref{settings} supplies the secants. Section~\ref{glue} constructs the record sets, identifies matching with realizability and proves joint attainment. Section~\ref{absec} checks the two omitted orders and explains how to choose the representative list. These steps are written mathematical arguments. The Lean proof starts with the resulting groups, traces, scores and hypotheses.
+
+The project also leaves the entropy experiment, the Euclidean volume identities, the projective classification, the metric separation arguments and the calculation for the 81 classes to written proofs or cited sources. The repository records the toolchain and local kernel replay. An external service assesses its own replay separately.
 
 \section{Conclusion}
-A single list can witness a stage even when one common price is impossible. Its exact minimum size follows from two facts. First, the worst endpoint pair in each compatibility rectangle actually occurs. Second, a finite family of open intervals needs as many points as the largest disjoint subfamily. The first fact identifies the correct intervals to test. The second determines the cost of witnessing the stage once those intervals are known.
+A forced stage can require more than one price. The exact budget can be certified from both sides by giving a successful list and an equally large family of feasible pairs with conflicting prices. Requiring maximal clearance changes the problem to hitting closed intervals, sometimes single points. For a coordinate cut the order of the finite boundary bounds both budgets, even when the readings leave the boundary group unidentified.
 
 \medskip
 \noindent\textit{Acknowledgment.} ChatGPT and Codex assisted with mathematical development, preparation of the manuscript and Lean proofs, and verification checks.

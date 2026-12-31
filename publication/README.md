@@ -14,4 +14,4 @@ pdflatex -no-shell-escape -halt-on-error price-certificates.tex
 pdflatex -no-shell-escape -halt-on-error price-certificates.tex
 ```
 
-The [claims file](certxiv-v1-claims.json) is a single JSON array. Use the complete array with this TeX source. The [claim table](../CLAIMS.md) explains the proof scope. The proof repository root contains the Lean project.
+The [edition-specific claims file](certxiv-v1-claims.json) and [claims.json](claims.json) contain the same 44-item JSON array. Use just one of these files. Paste the complete array with this TeX source. The [claim table](../CLAIMS.md) explains the proof scope. The proof repository root contains the Lean project.
