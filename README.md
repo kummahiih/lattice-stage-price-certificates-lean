@@ -2,7 +2,9 @@
 
 **Pauli Rikula · 31 December 2026**
 
-[Read the paper](publication/price-certificates.pdf) · [LaTeX](publication/price-certificates.tex) · [BibTeX](publication/price-certificates.bib) · [Claim map](CLAIMS.md) · [Claims JSON](publication/certxiv-v1-claims.json)
+[certXiv:2612.00233v1](https://certxiv.org/abs/certxiv:2612.00233v1) · [Published PDF](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf) · [Cite this article](https://certxiv.org/cite/certxiv:2612.00233v1.bib) · [Proof revision](https://github.com/kummahiih/lattice-stage-price-certificates-lean/tree/9cc25730768f540dcaecfee4206e2d78d1450c36)
+
+[Repository PDF](publication/price-certificates.pdf) · [LaTeX](publication/price-certificates.tex) · [References](publication/price-certificates.bib) · [Claim map](CLAIMS.md) · [Claims JSON](publication/certxiv-v1-claims.json)
 
 Several lattices can agree on all coordinate counts. They can even agree that a particular subspace must appear in the canonical filtration while disagreeing about which price makes it the unique winner. How short can a single list of prices be if each lattice only needs one successful price from the list?
 
