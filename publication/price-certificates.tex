@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,geometry,fancyhdr,titlesec,needspace,enumitem,tikz,tabularx,xurl}
+\geometry{left=27mm,right=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=12mm}
+\definecolor{ink}{HTML}{182F47}
+\definecolor{teal}{HTML}{006964}
+\definecolor{gold}{HTML}{AA4C29}
+\definecolor{graytext}{HTML}{495D70}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered,
+ pdftitle={Finite price certificates for canonical lattice stages},
+ pdfauthor={Pauli Rikula},pdfsubject={Observation, identifiability and compatibility}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{graytext}Finite price certificates for canonical lattice stages}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .6ex minus .4ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .4ex minus .3ex}{.65ex}
+\newtheoremstyle{result}{9pt plus 2pt minus 1pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\renewcommand{\proofname}{\textcolor{teal}{Proof}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_p}\newcommand{\Latt}{\mathcal L}
+\newcommand{\Obs}{\mathcal S}\newcommand{\PP}{P_{\rm c}}
+\newcommand{\JJ}{g_{\rm joint}}\newcommand{\SSep}{g_{\rm sep}}
+\newcommand{\EE}{\mathsf E}\newcommand{\HH}{\mathsf H}
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\row}{row}\DeclareMathOperator{\bc}{bc}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\mi}{\mu_{\rm first}}\newcommand{\ma}{\mu_{\rm last}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.04}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{teal}GEOMETRY OF NUMBERS\hfill 31 December 2026}\par
+\vspace{5pt}\hrule height .6pt
+\vspace{14pt}
+{\raggedright\fontsize{25}{29}\selectfont\bfseries\color{ink}
+Finite price certificates for\\canonical lattice stages\par}
+\vspace{8pt}
+\noindent{\large Pauli Rikula}\enspace{\small\color{graytext}Independent Researcher}\par
+\vspace{14pt}
+\noindent\textbf{\color{ink}Abstract.}\enspace
+The indices of all coordinate sections of an integer lattice can force a given subspace to occur in its canonical filtration even when no single price per dimension exposes that subspace in every realization. We determine the shortest list of prices that works across the entire family. Each rectangle in an exact compatibility cover gives a pair of worst endpoints attained in one realization. These pairs preserve the worst value of every objective that improves when the price interval expands. For a forced stage, the minimum list size equals the largest number of disjoint open intervals in the reduced family. The best worst-case clearance is half the joint slope gap. We give bounds depending only on the order of the finite abelian boundary, and in prime exponent only on the field and the connectivity. In a known example, two prices suffice although exact compatibility needs 81 rectangles. Lean proofs cover the abstract price test, reduction, interval optimization and finite table bound.
+
+\section{What can one certify from the readings?}\label{intro}
+Imagine a grid of integer points with some points removed. The remaining points form a lattice if they are all integer combinations of a fixed list of independent vectors. We ask how densely these points lie along lines, in planes and in higher dimensional subspaces. Dense directions can run diagonally across the grid.
+
+Suppose we can count how many classes of grid points remain distinct modulo the lattice on each choice of coordinate axes. These counts are the \emph{readings}. Several different lattices may give exactly the same readings. Each such lattice is a \emph{realization}. Can we still identify a plane that has a distinguished place in the geometry of every realization?
+
+\lead{The test}
+A section is the set of lattice points in a subspace. Its cost is the logarithm of the volume of one fundamental cell within that subspace. Give the section a reward of $\lambda$ for each dimension and subtract its cost. As the price $\lambda$ rises, the sections that win outright form a nested sequence, the \emph{canonical filtration}. Each winner is a \emph{stage}. We say that its winning price \emph{exposes} it. The comparison includes every subspace spanned by lattice points.
+
+For example, consider the rectangular lattice with basis $(1,0),(0,4)$. Its shortest line has spacing one. Its plane has cell area four. With logarithms to base two, the scores to maximize for the origin, the horizontal line and the plane are $0,\lambda,2\lambda-2$. Every other line has greater spacing. Thus the horizontal line wins exactly for $0<\lambda<2$. The endpoints are ties.
+
+\newpage
+\subsection{One price or a list?}
+A coordinate span is \emph{forced} when it is a stage in every realization. In one realization its strict prices form an open interval. Intervals for different realizations can be disjoint even though every interval is nonempty. This changes what an observer can certify.
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=.61cm,every node/.style={font=\small}]
+\draw[graytext,->] (.45,0)--(7.85,0) node[right] {$\lambda$};
+\foreach \x in {1,...,7}{\draw[graytext] (\x,.06)--(\x,-.06) node[below] {\x};}
+\foreach \a/\b/\y/\lab/\clr in {2/4/2.7/A/teal,5/7/1.8/B/gold,2/7/.9/C/ink}{
+ \node[left] at (.55,\y) {Case \lab};
+ \draw[\clr,line width=1.4pt] (\a,\y)--(\b,\y);
+ \draw[\clr,fill=white,thick] (\a,\y) circle(2.4pt) (\b,\y) circle(2.4pt);}
+\foreach \x in {3,6}{\draw[dashed,graytext] (\x,0)--(\x,3.15);}
+\foreach \x/\y in {3/2.7,6/1.8,3/.9,6/.9}{\fill[ink] (\x,\y) circle(2.3pt);}
+\end{tikzpicture}\par
+\small\color{graytext}Illustrative intervals. The prices 3 and 6 meet all three. No single price does.
+\end{center}
+
+We seek a list chosen once from the readings and the metric. Each realization must admit at least one price on the list. We also ask how far that price can stay from a tie. The diagram is an interval example. Section~\ref{examples} gives actual integer lattices with this behavior.
+
+\lead{Main result}
+Split the axes into a proposed stage and the remaining coordinates. A candidate on the first side sets the price at which the stage starts winning. A candidate on the other side sets the price at which it stops winning. A \emph{rectangle} consists of two lists of candidates for which every left choice can occur with every right choice. Within a rectangle the latest start and earliest stop occur together. Consequently we may replace all realized intervals by one interval per rectangle and retain the exact answer for every proposed price list.
+
+Theorem~\ref{menu} proves the reduction and gives the optimal list size. Theorem~\ref{abelian} bounds it by a function of one integer determined by the readings. Corollary~\ref{primebound} gives the field bounds. The prices themselves can depend on the metric. Neither the number of ambient coordinates nor the number of realizations occurs in these bounds.
+
+\lead{Earlier results and the additional step}
+The coordinate information identity and polygon comparison come from \cite{I}, called Paper~I. The gluing theorem and the example with no common price come from \cite{II}, called Paper~II. The relation on projective classes, its cover bounds and the scalar rectangle optimization come from \cite{III}, called Paper~III. Here we retain the two endpoints of each rectangle, prove that the resulting list problem is exact, and transfer the finite coloring argument to arbitrary finite abelian boundaries. Sections~\ref{implications} and \ref{verify} state the implications and the scope of the Lean proofs.
+
+\newpage
+\section{From a grid to a canonical filtration}\label{settings}
+\subsection{Lattice terminology and conventions}
+An integer grid with labels $E$ is $\Z^E$, the vectors with one integer in each of $d=|E|$ coordinates. A \emph{Euclidean lattice} $N$ of rank $j$ is the group of integer combinations of $j$ linearly independent real vectors in an inner product space. These vectors form a lattice basis. Its rank is the dimension of its real span. A sublattice is a subgroup, possibly of smaller rank. A \emph{full-rank} sublattice of the grid has rank $d$. We work with $d\ge 2$ for the price problem.
+
+The \emph{coset} of a point $u$ modulo a subgroup $K$ is $u+K$. The quotient $N/K$ consists of cosets with addition inherited from $N$. The \emph{index} $[N:K]$ counts them. For equal ranks this count is finite. A lattice basis determines a fundamental cell by allowing the coefficients to range in $[0,1)$ instead of $\Z$. Its volume inside the span is the \emph{covolume}. Passing to a subgroup of index $m$ multiplies covolume by $m$, since $m$ translates of the original cell form a fundamental region.
+
+The ambient metric in coordinates is a real symmetric positive definite matrix $G$. Thus the squared length of a column $x$ is $x^{\mathsf T}Gx$. In the standard metric $G$ is the identity. The Gram matrix of a list of vectors records their inner products. For a basis written as the rows of $B$ it is $BGB^{\mathsf T}$. The determinant of this matrix is the squared volume. An integer change of lattice basis has determinant $\pm1$, so volume is unchanged.
+
+A \emph{rational subspace} $U$ is spanned by lattice vectors. Its \emph{section} is $N_U=N\cap U$. Such sections are exactly the \emph{saturated} sublattices, those containing every point of $N$ in their real span. Equivalently, if $mx$ belongs to the subgroup with $x\in N$ and a positive integer $m$, so does $x$. To saturate a subgroup, take the section in its span. At a fixed span, saturation can only decrease covolume.
+
+Use base-two logarithms throughout. Our cost and rank are
+\[
+ C_N(U)=\log\vol_G(N_U)=\tfrac12\log\det(BGB^{\mathsf T}),
+ \qquad r(U)=\dim U,\qquad \vol_G(0)=1,
+\]
+where $B$ is a basis of $N_U$. A \emph{slope} is a difference of costs divided by a positive difference of ranks. Using log squared volume doubles slopes and prices. Changing to degree $-\log\vol$ reverses the signs and turns the lower polygon below into an upper one.
+
+\subsection{Why two meanings of lattice occur}
+The subspaces are ordered by inclusion. Two of them have a greatest common lower bound, their intersection, and a least common upper bound, their sum. An ordered set with these operations is a \emph{lattice} in the order-theoretic sense. The operations are called meet $\wedge$ and join $\vee$. For saturated subgroups the join saturates the subgroup sum. A bounded lattice has a bottom $0$ and a top $1$, here the zero subspace and the real span of $N$. These are observation domains. The Euclidean lattice $N$ supplies their points and costs.
+
+Let $\Latt$ be a bounded lattice with bottom $0$, top $1$, meet $\wedge$ and join $\vee$. Assume a strictly increasing modular rank $r$ with $r(0)=0$ and $r(1)=d>0$. We first require a \emph{finite rank image}, as for integer rank. Let $C$ be real, $C(0)=0$, and write
+\[
+ \Delta_C(A,B)=C(A)+C(B)-C(A\wedge B)-C(A\vee B).
+\]
+Call $r$ modular when $\Delta_r=0$ and $C$ submodular when $\Delta_C\ge0$. We assume submodularity throughout the abstract argument. The dimension formula gives modularity for subspaces. To see the cost inequality for Euclidean lattices, remove the common intersection orthogonally from both subspaces. The principal angles between the remaining parts are defined by the singular values of the matrix of inner products between their orthonormal bases. These values are the cosines of the angles.
+Let $\theta_j$ be the principal angles between the parts of $U,V$ perpendicular to $U\cap V$, with one angle per dimension of the smaller part. The determinant inequality of lattice reduction \cite{grayson} refines to
+\begin{equation}\label{angle}
+ \Delta_{C_N}(U,V)
+ =\log [N_{U+V}:N_U+N_V]-\sum_j\log\sin\theta_j .
+\end{equation}
+Indeed, extend a common intersection basis to both section bases. This is possible since the quotients by a saturated subgroup are free. Count the common basis once and project the remaining vectors off its span. After orthonormalizing each block separately their cross Gram matrix has singular values $\cos\theta_j$, so the joint volume acquires the factor $\prod_j\sin\theta_j$. The resulting sum lattice has volume equal to the saturated volume times its index. This proves \eqref{angle}. Both contributions are nonnegative. Equality requires saturation and orthogonality of the remaining parts.
+
+\subsection{The lower polygon and its stages}\label{abstract}
+A \emph{chain} or \emph{flag} is a list of nested domains. For each domain plot the point $(r(A),C(A))$. Its lower convex envelope, the largest convex function below the plotted heights, is the \emph{canonical polygon} $P$. The endpoints and the points where its slope changes are the vertices. A point inside a straight segment is not a vertex. To find the points touched first by a line of slope $\lambda$ rising from below, minimize the score
+\[
+ q_\lambda(A)=C(A)-\lambda r(A),\qquad
+ \phi(\lambda)=\inf_A q_\lambda(A).
+\]
+This has the same winners as maximizing reward less cost. An order interval between two comparable elements means the collection of domains containing the smaller and contained in the larger.
+Use infima at each occurring rank. These infima are finite. On any interval with an interior point $D$, the two smaller intervals cut out by $D$ bound $C$ below by induction on the number of ranks, since
+$C(Y)\ge C(Y\wedge D)+C(Y\vee D)-C(D)$. Intervals with only endpoints start the induction.
+
+\begin{thm}[Principal sequence and canonical filtration]\label{principal}
+Every vertex of $P$ has a unique representative. These form a chain. A price strictly between consecutive slopes exposes the corresponding vertex uniquely. At a segment slope the minimizers form a family closed under both meet and join whose least and greatest elements represent its endpoints.
+\end{thm}
+\begin{proof}
+Suppose $A,B$ are within $u,v$ of the infima at $\lambda\le\mu$, respectively. Compare $A$ with $A\wedge B$ at $\lambda$ and $B$ with $A\vee B$ at $\mu$. Addition yields
+\begin{equation}\label{exchange}
+ \Delta_C(A,B)+(\mu-\lambda)\bigl(r(A)-r(A\wedge B)\bigr)\le u+v .
+\end{equation}
+Thus all exact choices are ordered across distinct prices. At equal prices both comparisons are equalities for exact choices and the two new domains minimize too.
+
+At an interior vertex choose two different prices strictly inside its slope interval. At either price the infimum is the intercept at this vertex. Apply \eqref{exchange} to any two sufficiently near-optimal points of the vertex rank. Since distinct ranks are separated by a positive minimum distance, the two domains are ordered and hence equal. Arbitrarily close approximants therefore give a single attaining domain. Endpoints are automatic, with one-sided unbounded price intervals. At any segment slope both endpoints minimize by support, and comparison with prices just below and above places every other minimizer between them.
+\end{proof}
+
+For adjacent representatives $U<V$ with slope $s$, every $U<Y\le V$ satisfies
+$C(Y)-C(U)\ge s(r(Y)-r(U))$. This is semistability of the interval. Slopes strictly increase. With degree $-C$ the upper polygon has decreasing slopes. On subsets this construction gives the principal sequence of submodular optimization \cite{fujishige}. Recording successive differences gives its blocks. The tied sublattices contain finer data. On finite-length modular lattices this is Harder--Narasimhan theory \cite[Thm.~6 and Lem.~5]{rand}, \cite[Prop.~2.12]{cornut}. Rank image finiteness is a convenient sufficient hypothesis here. A bounded lattice alone does not ensure attainment for real rank. On the chain $[0,1]$ take $r(t)=t$, $C(t)=0$ for $t<1$ and $C(1)=1$. At price $1/2$ the infimum is missed.
+
+\subsection{The local price test}
+For a proper interior element $X$ let $a$ be the supremum of slopes from $U<X$ to $X$, and $b$ the infimum of slopes from $X$ to $V>X$. These extrema are attained. For example $a$ is the final slope for $[0,X]$, and $b$ the first for $[X,1]$, by Theorem~\ref{principal} applied with translated rank and cost. Submodularity and the two secant comparisons give
+\begin{align}
+ q_\lambda(Y)-q_\lambda(X)
+ &\ge q_\lambda(X\wedge Y)+q_\lambda(X\vee Y)-2q_\lambda(X)\notag\\
+ &\ge(\lambda-a)(r(X)-r(X\wedge Y))\notag\\
+ &\qquad +(b-\lambda)(r(X\vee Y)-r(X)).\label{margin}
+\end{align}
+Consequently the weak and unique minimizing intervals are $[a,b]$ and $(a,b)$, interpreted as empty when appropriate. Necessity follows by testing the attained secants. At $a=b$ there are ties on both sides. A strict interval is equivalent to a vertex, since a unique minimizer at a segment slope is impossible. In that case $a,b$ are exactly the adjacent slopes. This is the form of the stage criterion used below.
+
+For a Euclidean lattice the \emph{canonical filtration} is the chain of saturated sections at those vertices. Its spans give an equivalent description if the underlying lattice is known. When that lattice varies we compare the spans, since equal spans need not have the same section subgroup.
+\subsection{The geometric meaning of a price interval}\label{metric}
+For any nonzero Euclidean lattice $K$ define
+\[
+ \theta_G(K)=\min_{0\ne D\le K}\vol_G(D)^{1/\rk D},\qquad
+ \mi(K)=\log\theta_G(K).
+\]
+Here and below the metric may be suppressed. Saturating $D$ cannot increase its volume. Theorem~\ref{principal} gives attainment. For saturated $D$ each coset of $D$ in $K$ projects to a unique point on the orthogonal complement of its span. This identifies the quotient lattice with the projected lattice and defines the quotient metric. Extension of a basis and a block triangular determinant give $\vol K=\vol D\,\vol(K/D)$. The dual $K^\vee$ consists of integral-valued linear forms on $K$, in the dual metric. In a coordinate frame the dual metric is $G^{-1}$. A basis dual to a lattice basis has reciprocal cell volume. Quotient duals are precisely the saturated dual sections annihilating the corresponding spans, by taking rational annihilators in a lattice basis. Reciprocal dual volumes therefore give
+\[
+ \ma(K)=\max_{D\subsetneq K\ {\rm saturated}}
+ \frac{\log\vol(K/D)}{\rk K-\rk D}=-\mi(K^\vee).
+\]
+For a nonzero proper section $N_U$ the lower secants run through proper saturated subgroups of $N_U$. The upper ones run through sections of $N/N_U$, by image and full inverse image. Hence its strict interval is
+\begin{equation}\label{geometric}
+ I_N=(a_N,b_N)=\bigl(\ma(N_U),\,\mi(N/N_U)\bigr).
+\end{equation}
+In particular the stage criterion is Grayson's Corollary~1.31 \cite{grayson}. This derivation supplies the geometric bridge used in I, Proposition~8 and II, \S1a. Formula \eqref{margin} includes every slanted competitor.
+
+\section{Restricted observations and loss}\label{loss}
+Let $\Obs$ contain the two endpoints. Denote the polygon and best intercept formed from $\Obs$ by $P_{\Obs}$ and $\phi_{\Obs}$. The family need not be closed under lattice operations. Write $\sigma$ for the least positive spacing of ranks. For integer rank we may always use $\sigma=1$ as a lower bound.
+
+\begin{prop}[Restriction and rigidity]\label{restriction}
+We have $P_{\Obs}\ge P$ and
+\begin{equation}\label{dual}
+ \delta=\max_{0\le t\le d}(P_{\Obs}(t)-P(t))
+ =\sup_{\lambda\in\R}(\phi_{\Obs}(\lambda)-\phi(\lambda)).
+\end{equation}
+At an interior vertex $X$ of rank $j$ and slope jump $\gamma=b-a$, omission of $X$ raises the restricted polygon at $j$ by at least $\sigma\gamma/2$. Every different domain at rank $j$ costs at least $C(X)+\sigma\gamma$. Thus equality of polygons holds exactly when every vertex representative is observed.
+\end{prop}
+\begin{proof}
+Removing points raises the lower hull. The identities
+$P(t)=\sup_\lambda(\phi(\lambda)+\lambda t)$ and
+$\phi(\lambda)=\min_t(P(t)-\lambda t)$, and their restricted counterparts, bound each worst difference by the other. At the midpoint price in \eqref{margin} at least one rank difference is positive for $Y\ne X$, and both are positive for a different domain at the same rank. If $X$ is missing, raising the midpoint support by $\sigma\gamma/2$ still gives a minorant on the probes. If all vertices are present, convexity gives equality between them.
+\end{proof}
+
+\subsection{A bound by the successive intervals}
+The following formulation isolates the order argument in Paper~I, Theorem~7. It works for any strictly increasing-slope chain $0=A_0<\cdots<A_m=1$. Let $P_F$ interpolate its points, $n_i=r(A_i)-r(A_{i-1})$, and $\alpha_i$ be its slopes. On $[A_{i-1},A_i]$ use the changes $C_i,r_i$ from $A_{i-1}$. Put
+\[
+ \phi_i(\lambda)=\min_Y(C_i(Y)-\lambda r_i(Y)),\quad
+ d_i(\lambda)=\min\{0,n_i(\alpha_i-\lambda)\}-\phi_i(\lambda),
+ \qquad \eps_i=d_i(\alpha_i).
+\]
+Thus $\eps_i$ is the greatest amount by which an interval point lies below its chord. The quantity $d_i$ measures the loss at one price when only the two endpoints of that interval are used.
+
+\begin{thm}[Loss along a chain]\label{chainbound}
+With $\phi_F$ the best intercept on the chain,
+\[
+ 0\le\phi_F(\lambda)-\phi(\lambda)\le\sum_i d_i(\lambda)\le\sum_i\eps_i .
+\]
+Moreover
+\begin{equation}\label{sandwich}
+ \max_i\eps_i\ \le\ \max_t(P_F-P)(t)
+ =\max_i\{\phi_F(\alpha_i)-\phi(\alpha_i)\}
+ \ \le\ \sum_i\eps_i .
+\end{equation}
+\end{thm}
+\begin{proof}
+For arbitrary $X$, set $Y_i=(X\wedge A_i)\vee A_{i-1}$. By modularity and submodularity,
+\[
+ r_i(Y_i)=r(X\wedge A_i)-r(X\wedge A_{i-1}),\qquad
+ C_i(Y_i)\le C(X\wedge A_i)-C(X\wedge A_{i-1}).
+\]
+Summing yields $q_\lambda(X)\ge\sum_i\phi_i(\lambda)$. Since the slopes increase, the negative endpoint increments occur first, so their sum is exactly $\phi_F(\lambda)$. For any interval competitor its advantage over the better endpoint peaks at $\lambda=\alpha_i$, proving $d_i(\lambda)\le\eps_i$. At that price the whole chain has supporting endpoints $A_{i-1},A_i$, so the interval competitor realizing $\eps_i$ improves the global chain value by at least that much. Finally between successive $\alpha_i$ the intercept difference is convex, being affine minus concave. On the outer rays it eventually vanishes. Its maximum occurs at a chain slope. Apply \eqref{dual}.
+\end{proof}
+
+This proof also gives the semistable quotient criterion. All $\eps_i$ vanish exactly when the chain polygon is intrinsic. The strictly increasing slopes then ensure that the chain is the complete canonical chain. For a sublattice of observations we may take its principal sequence, since it realizes its restricted polygon. An arbitrary probe family may have no nested optimizing choices.
+
+\section{What a persistent coset reveals}\label{hidden}
+For a set of labels $A$, use $\R^A$ inside $\R^E$ by putting zero on the other axes. A \emph{coordinate section} keeps points already in that span. A \emph{projection} $\pi_A$ simply forgets the other coordinates, even if they are nonzero. For example, the lattice of pairs with even sum meets the first axis in $2\Z$ but projects onto all of $\Z$.
+Fix labels $E$ with $|E|=d$, and a finite-index $N\le\Z^E$. Write $N_A=N\cap\R^A$ for a coordinate section, $\pi_A N$ for a projection, and
+\[
+ n(A)=[\Z^A:N_A],\qquad f(A)=\log n(A),\qquad D=f(E).
+\]
+In $Q=\Z^E/N$ let $Q_A$ be generated by the images of the axes in $A$. Then $|Q_A|=n(A)$, and
+\begin{equation}\label{groupdefect}
+ \Delta_f(A,B)=\log[Q_A\cap Q_B:Q_{A\cap B}]
+\end{equation}
+by the order formula for a sum of subgroups. The inclusion in this index can be strict.
+
+\lead{What an information reading means}
+The Shannon entropy of a finite law with positive masses $p_z$ is $-\sum_z p_z\log p_z$ \cite{shannon}. Mutual information is the sum of the two marginal entropies minus their joint entropy. For a stationary finite-alphabet process with block entropy $H_t$, the entropy rate is $h_\mu=\lim_t H_t/t$. When the limit exists, the \emph{excess entropy} is $\lim_t(H_t-th_\mu)$. If finite, it is also the limiting mutual information $2H_t-H_{2t}$ of two adjacent length-$t$ blocks, by subtracting the linear term in both blocks \cite{bialek,fmc}.
+
+Take a fair bit once and keep it. At each time draw a fresh pair of bits uniformly among those having that sum modulo two. Each individual coordinate looks like independent fair coin tosses. A single pair reveals the common parity of every pair. This is the index-two example of the following observation model.
+
+\begin{prop}[Paper I, Lemmas 2--3]\label{projection}
+Take any positive $m$ with $m\Z^E\le N$. In $G_m=(\Z/m)^E$ choose a uniform coset $Z$ of $B=N/m\Z^E$ once. Conditional on $Z$, draw independent uniform letters $X_t$ from it. Keep $J\subseteq E$ at every tick. For $t\ge1$ the observed block entropy and excess entropy are
+\begin{align}
+ H_t^J&=t\log|\pi_J B|+\EE_J,\notag\\
+ \EE_J&=I(Z;X_{1,J})=\log[\Z^J:\pi_JN]=D-f(E\setminus J).\label{reflect}
+\end{align}
+Any two disjoint nonempty observed blocks share exactly $\EE_J$ bits.
+\end{prop}
+\begin{proof}
+The projected class $Z_J$ is uniform on the quotient by $\pi_J B$ because projection is a surjective homomorphism of quotient groups. Conditional on any full class above it the law of the observed block is the same product of uniform laws, by equal fiber sizes. A single observed letter determines $Z_J$. Adding the entropy of $Z_J$ to the conditional entropy proves the block formula and the two mutual information statements. Reduction preserves the projected index. For $A=E\setminus J$ the sequence
+\[
+ 0\longrightarrow\Z^A/N_A\longrightarrow\Z^E/N
+   \longrightarrow\Z^J/\pi_JN\longrightarrow0
+\]
+is exact, since a class mapping to zero can be made supported on $A$ by subtracting an element of $N$. Taking orders finishes the proof.
+\end{proof}
+
+The one-tick law is uniform on the whole grid modulo $m$. Redrawing $Z$ at each tick keeps that law and makes excess entropy zero. In the persistent experiment $Z_J$ is a sufficient statistic of any nonempty observed past for the observed future. Different projected classes give disjoint next-letter supports. Thus every statistic preserving the conditional predictive law must determine $Z_J$ almost surely. This is the predictive equivalence defining causal states in computational mechanics \cite[Cor.~1]{shalizi}, with an explicit finite statistic here. It generally loses information about $Z$.
+
+\lead{Three entropy functions}
+The unconditional one-letter entropy is modular, $\HH(X_{1,J})=|J|\log m$. The conditional entropy $h(J)=\HH(X_{1,J}\mid Z)=|J|\log m-\EE_J$ is submodular. The persistent information $\EE_J$ is \emph{supermodular}, and $\Delta_h(A^c,B^c)=\Delta_f(A,B)$. A second experiment realizes $f$ itself as an entropy polymatroid. Choose uniformly a character $\chi$ of $Q$, a homomorphism to the unit circle, and read its values on the labeled generators. Restriction to $Q_A$ is uniform on its character group, since each subgroup character extends (adjoin generators one at a time and take roots in the circle). There are $|Q_A|$ such characters by cyclic decomposition. The readings on $A$ determine this restriction, with entropy $f(A)$. Write $Y_A$ for these readings. The entropy identity
+\[
+ \Delta_f(A,B)= I(Y_{A\setminus B};Y_{B\setminus A}\mid Y_{A\cap B})
+\]
+follows by expanding conditional mutual information as $\HH(U,W)+\HH(V,W)-\HH(W)-\HH(U,V,W)$ for $I(U;V\mid W)$. Thus \eqref{groupdefect} measures conditional mutual information in this second experiment \cite[\S11]{II}.
+
+\subsection{Which information curve is a polygon?}
+Until further notice use the standard Euclidean metric. Write $P_N$ for the full lower polygon and $\PP$ for the one on coordinate sections. Here $C_N(\R^A)=f(A)$. Define
+\[
+ F(s)=\max_{|J|=s}\EE_J \quad(s=0,\ldots,d),\qquad
+ \widehat F=\text{least concave majorant of }F .
+\]
+\begin{thm}[Paper I, Theorems 1, 6, 7 and 9]\label{comparison}
+One has
+\begin{equation}\label{curve}
+ \widehat F(s)=D-\PP(d-s)\le D-P_N(d-s).
+\end{equation}
+At a full vertex of rank $j$, equality at $s=d-j$ holds exactly when the intrinsic representative is coordinate. Then the raw optimum attains the same bound and the optimizing view is unique. Equality throughout is equivalent to recovery of the entire intrinsic flag by the extreme priced coordinate solutions.
+\end{thm}
+\begin{proof}
+Reflection of the fixed-size minimum of $f$ using \eqref{reflect} gives $F$, and reflection interchanges the hulls. Proposition~\ref{restriction} yields contact, uniqueness and equality throughout. For $A=J^c$,
+\begin{equation}\label{observer}
+ \EE_J-\lambda |J|=D-\lambda d-\bigl(f(A)-\lambda|A|\bigr).
+\end{equation}
+Theorem~\ref{principal} on subsets gives the asserted flag after complementation. Every coordinate full vertex persists at its strictly exposing price.
+\end{proof}
+
+As price rises the optimal views shrink. At a tie between consecutive omitted sets $A_-\subset A_+$, the omitted optimizers are $A_-\cup U$ for precisely those $U\subseteq A_+\setminus A_-$ with $f(A_-\cup U)-f(A_-)=\lambda |U|$. Intersections and unions preserve optimality. Intermediate tied sets need not be stages. On a maximal edge of $P_N$, let $K$ be the ranks of coordinate points touching its support line. The omitted ranks of raw contact are $K$, and the envelope contacts exactly on $\operatorname{conv}K$ within the edge, with the empty hull allowed. Indeed every term of a convex combination on a support must touch it (I, Proposition~5).
+
+Optimizing over independently randomized views drawn once, conditioning on the revealed view, gives $\widehat F$ at a mean budget, by mixing at most two sizes. A deterministic budget sees $F$. Its shortfall from the intrinsic bound is
+\[
+ D-P_N(d-s)-F(s)
+ =(\PP-P_N)(d-s)+(\widehat F-F)(s).
+\]
+A size is supported by a price exactly when the second term vanishes. For the priced coordinate flag put $K_i=N_{A_i}/N_{A_{i-1}}$. The interval between these sections is the lattice of rational sections in the quotient. Hence Theorem~\ref{chainbound} applies to the first term with
+\[
+ \eps_i=\max_{V\le K_i\ {\rm saturated}}
+   \{\alpha_i\rk V-\log\vol V\},\qquad
+ \alpha_i=\log\vol(K_i)/\rk K_i .
+\]
+In particular $\max_i\eps_i\le\max(\PP-P_N)\le\sum_i\eps_i$. These defects depend on the realization. Orthogonal sums on disjoint coordinate blocks add intercept losses at a fixed price, since intersecting with the first summand and projecting to the second gives one inequality and direct sums of optimizers the other. The peaks may overlap without coinciding. Paper I, v2, \S7.1 proves strictness of both bounds for $3N_1\oplus4N_1$, using $N_1$ below.
+
+\lead{A separation with all labels observed}
+Take $N_a=\{(x,y):x+ay=0\bmod 5\}$, $a=1,2$ (I, \S7). Both have singleton section indices five and project onto both axes. Both give $F=(0,0,\log 5)$. For $N_1$, $(1,-1)$ has minimum length $\sqrt2$, as no unit axis belongs, yielding a strict corner. For $N_2$, $(-2,1),(1,2)$ form an orthogonal basis of common length $\sqrt5$ and the polygon is a chord. Even then $\widehat F(1)>F(1)$. Reflecting an axis of $N_1$ further preserves the \emph{full} polygon but moves its corner line. Neither scalar labels nor a numerical polygon locate arbitrary stages.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.13cm, every node/.style={font=\small}]
+\foreach \offset in {0,4.35}{
+\begin{scope}[shift={(\offset,0)}]
+\draw[graytext,->] (-.05,0)--(2.35,0);
+\draw[graytext,->] (0,-.04)--(0,2.77);
+\draw[graytext!30,dotted] (0,2.322)--(2,2.322)--(2,0);
+\foreach \r in {0,1,2}{\node[below] at (\r,-.03) {\r};}
+\node[left] at (0,2.322) {$\log 5$};
+\draw[teal,line width=1.2pt] (0,0)--(2,2.322);
+\end{scope}}
+\draw[gold,thick] (0,0)--(1,.5)--(2,2.322);
+\fill[gold] (1,.5) circle (2pt);
+\node[gold,right] at (1,.43) {$P_{N_1}$};
+\node[teal,above,rotate=38] at (.96,1.115) {$P_{N_2}=P_{\rm c}$};
+\foreach \a/\b in {0/0,1/0,2/2.322}{\fill[ink] (4.35+\a,\b) circle(2.3pt);}
+\draw[gold,thick,dashed] (5.35,.04)--(5.35,1.161);
+\node[teal,above] at (5.23,1.2) {$\widehat F$};
+\node[ink,right] at (5.38,.22) {$F(1)$};
+\node[graytext] at (1,-.77) {Omitted rank};
+\node[graytext] at (5.35,-.77) {Visible size};
+\end{tikzpicture}\par
+\small\color{graytext}The same coordinate chord and raw readings coexist with two different intrinsic polygons.
+\end{center}
+
+\lead{Changing the metric}
+For fixed positive definite $G$ the actual coordinate cost is $f(A)+w_G(A)$ with $w_G(A)=\frac12\log\det G_{AA}$, where $w_G(\varnothing)=0$. Equation \eqref{observer} for this cost requires subtracting $w_G(J^c)$ on the left. The correctly adjusted reflection uses the same $D$ and the adjusted reward $\EE_J-w_G(J^c)$. A diagonal metric gives a modular correction. A general metric need not. The raw experiment does not measure angles.
+
+\section{Identifiability and the two quantifiers}\label{forcing}
+Let $\cC(n)$ be the nonempty family of all finite-index sublattices with prescribed labeled readings $n(A)$. Formula \eqref{reflect} recovers these exactly from all the $\EE_J$, since $f(A)=\EE_E-\EE_{A^c}$. Every fitting $N$ contains $n(E)\Z^E$, so this family is finite. Under a fixed diagonal metric the family is invariant under all coordinate sign changes, which act by isometries. Any span common to all flags is therefore invariant under all reflections, by equivariance and uniqueness at its rank. Subtracting a reflected vector isolates a single component. Thus every such common span is coordinate. This conclusion can fail for a metric with cross terms. With index one, $N=\Z^2$ is the only possibility. In the Gram matrix with diagonal $4$ and off-diagonal $3$, $(1,-1)$ has squared length $2<\sqrt7=\vol N$, while both coordinate axes have squared length $4$. There is a noncoordinate corner.
+
+Fix $E=S\sqcup T$ with both sides nonempty. For now take $G=G_S\oplus G_T$ positive definite, making the two blocks orthogonal. The quotient by $N_S$ is isometric to $\pi_T N$ with its $T$ metric. Apply \eqref{geometric} and define
+\begin{align}
+ a_N&=\ma(N_S), & b_N&=\mi(\pi_T N),\notag\\
+ \JJ&=\min_{N\in\cC(n)}(b_N-a_N),&
+ \SSep&=\min_{N\in\cC(n)} b_N-\max_{N\in\cC(n)}a_N .\label{gaps}
+\end{align}
+The subscripts refer to joint and separate optimization. Finiteness and strict exposure give
+\begin{align*}
+ \R^S\text{ is forced}
+ &\iff(\forall N\in\cC(n))(\exists\lambda_N)\quad a_N<\lambda_N<b_N
+ \iff \JJ>0,\\
+ \text{one price works}
+ &\iff(\exists\lambda)(\forall N\in\cC(n))\quad a_N<\lambda<b_N
+ \iff \SSep>0 .
+\end{align*}
+Always $\SSep\le\JJ$. Their difference is the minimum over $N$ of the sum
+$(b_N-\min b)+(\max a-a_N)$. Hence numerical equality asks for simultaneous attainment. Opposite answers occur exactly if $\SSep\le0<\JJ$.
+
+There is only one coordinate objective throughout $\cC(n)$, since $G$ is fixed. Any strict price for one intrinsic occurrence also wins on that coordinate problem for every $N$. Conversely, the coordinate comparison alone does not generally exclude slanted competitors. In the standard metric the omitted set $S$ corresponds to the visible set $T$ in \eqref{observer}. A failure of one common price below is always a failure of \emph{intrinsic} exposure.
+
+\lead{An arbitrary fixed metric}
+The argument extends to any fixed positive definite $G$. On the right replace $G_T$ by $G_{TT}-G_{TS}G_{SS}^{-1}G_{ST}$, and on the left use $G_{SS}$. Indeed $t\mapsto(-G_{SS}^{-1}G_{ST}t,t)$ identifies the coordinate quotient with the orthogonal complement of $\R^S$ and induces this Schur complement. Thus block orthogonality costs no generality for testing this one cut. The reduction depends on the cut. It does not supply an isometry preserving all coordinate sections simultaneously.
+
+\section{Gluing along a finite boundary}\label{glue}
+For $A\subseteq S,B\subseteq T$ put
+\[
+ c(A,B)=\frac{n(A)n(B)}{n(A\cup B)}=|Q_A\cap Q_B|,\qquad
+ H=Q_S\cap Q_T,\qquad h=c(S,T)=|H|.
+\]
+The character experiment gives $I(\chi|_{Q_S};\chi|_{Q_T})=\log h=\EE_E-\EE_S-\EE_T$. Each side determines $\chi|_H$. Conditional on this common restriction the sides are independent, since every agreeing pair of characters extends uniquely to the sum. Knowing the entropy $\log h$ determines neither the incidences in $H$ nor a particular pair of representations.
+
+A left presentation consists of a finite abelian group $G_1$ with generators indexed by $S$ and $H_1\le G_1$ of order $h$. Require $|(G_1)_A|=n(A)$ and $|X_A|=c(A,T)$ where $X_A=(G_1)_A\cap H_1$. Similarly on the right use $G_2,H_2$, $|(G_2)_B|=n(B)$ and $|Y_B|=c(S,B)$ for $Y_B=(G_2)_B\cap H_2$. A record retains the subgroup $H_i$ and its whole labeled trace family up to a single isomorphism. It forgets the ambient presentation. Join two records precisely when a single isomorphism $\sigma:H_1\to H_2$ satisfies
+\begin{equation}\label{matching}
+ |\sigma X_A\cap Y_B|=c(A,B)\qquad\text{for all }A,B .
+\end{equation}
+Separate choices of $\sigma$ for different tests would change this condition. Discard isolated records.
+
+\Needspace{12\baselineskip}
+\begin{thm}[Paper II, Theorem 1 and Corollary 2]\label{gluing}
+The possible pairs $(N_S,\pi_T N)$ are exactly the pairs of kernels
+\[
+ \ker(\Z^S\to G_1),\qquad \ker(\Z^T\to G_2/H_2)
+\]
+from arbitrary presentations over adjacent records. If $a(x)$ is the largest left last slope over record $x$ and $b(y)$ the smallest right first slope over record $y$, then
+\[
+ \JJ=\min_{x\sim y}\{b(y)-a(x)\}.
+\]
+Thus $\R^S$ is forced exactly when every retained edge passes the strict test. If every possible $H$ is cyclic the retained relation is complete and $\JJ=\SSep$. Squarefree $h$ suffices.
+\end{thm}
+\begin{proof}
+A fitting quotient gives the required presentations. Conversely form the group
+\[
+ (G_1\oplus G_2)/\{(z,-\sigma z):z\in H_1\}.
+\]
+Both factors inject, and their prescribed traces intersect with the sizes in \eqref{matching}. The sum formula gives all mixed readings. A right vector lifts to the kernel precisely when its image can be canceled on the left, that is, lies in $H_2$. Replacing either presentation transports $\sigma$, leaving every edge available to all pairs of representatives. This proves joint attainment of the two extrema on each edge. In a cyclic group each divisor determines a unique subgroup. All necessary intersections have orders equal to the gcd of their two trace orders, since a joint realization exists. Every identification of cyclic boundaries therefore works.
+\end{proof}
+
+This is the subgroup gluing argument of II, \S\S2--3. The indicated fixed-metric extension follows because the kernel pairs are unchanged. Prime components of the groups and trace isomorphisms split independently (II, \S4). Conversely, combining primary presentations gives the prescribed orders by Chinese remaindering. The resulting integer kernels are intersections of the primary kernels. Their metric slopes need not split as sums of separately optimized slopes.
+
+\subsection{Which local metric optimization is required?}
+Let $m\ge2$ be divisible by the singleton orders, $R_m=\Z/m$, and for $C\le R_m^J$ set
+\[
+ \Lambda_m(C)=\{z\in\Z^J:\bar z\in C\},\qquad
+ \rho_{m,G}(C)=\min_{u\in(R_m^\times)^J}\theta_G(\Lambda_m(uC)).
+\]
+For left generators $q_i$ and right presentation $G_2$, take the codes
+\[
+ C_-=\{(\chi(q_i))_{i\in S}:\chi\in\operatorname{Hom}(G_1,R_m)\},
+ \qquad C_+=\ker(R_m^T\to G_2/H_2).
+\]
+Here characters are written additively. Their lifts are $m(N_S)^\vee$ in dual coordinates and $\pi_TN$. Indeed $m(N_S)^\vee$ is integral since $m\Z^S\subseteq N_S$, and $z/m$ is integer-valued on $N_S$ exactly when the reduced functional defined by $z$ factors through $G_1$. The right assertion is the lifting test in Theorem~\ref{gluing}.
+
+Changing a generator by a unit preserves the generated subgroups, and acts directly on left code coordinates and inversely on right ones. These changes are independent. If $\ell_x,r_y$ are the respective minima of $\rho_{m,G_S^{-1}}(C_-)$ and $\rho_{m,G_T}(C_+)$ over local presentations of their records, then
+\begin{equation}\label{factors}
+ a(x)=\log(m/\ell_x),\qquad b(y)=\log r_y,\qquad
+ 2^{\JJ}=m^{-1}\min_{x\sim y}\ell_x r_y .
+\end{equation}
+This is II, Corollary~4, with the dual metric made explicit. A unit scaling of a code need not give an isometry of its integral lift.
+
+
+\lead{Why all ranks matter}
+The minimum in $\theta_G$ ranges over every positive rank. Looking only at the shortest vector need not detect the smallest normalized volume. For example, two length-$\sqrt2$ basis vectors with inner product $1$ generate a plane of area $\sqrt3$. All squared lengths $2(x^2+xy+y^2)$ are even integers, so the first slope comes from the plane. Paper~II, Theorems~5--7 treat the necessary all-rank estimates.
+
+\section{Compatibility of represented minors}\label{matroids}
+Suppose all singleton orders divide a fixed prime $p$. This hypothesis is stronger than asking that all orders be powers of $p$. Every fitting quotient is a vector space over $\F$. Its labeled generators have rank $r_M(A)=\log_p n(A)$, defining a represented matroid $M$. Conversely each full row rank matrix with these ranks gives a lattice by lifting its kernel modulo $p$. Write
+\[
+ L=M|S,\qquad R=M/S,\qquad Z=R^*=M^*|T,\qquad
+ k=r_M(S)+r_M(T)-r_M(E).
+\]
+Restriction keeps columns. Contraction quotients by the span of the contracted columns. Duality takes complementary bases, represented by taking a basis of the null space as rows. Our connectivity $k=\dim H$ has no added one.
+
+Write $\cR(L)$ for the classes of labeled representations modulo row operations and nonzero individual column scalings. There are no permutations of labels. The relation
+\[
+ \Gamma=\im\big(\cR(M)\to\cR(L)\times\cR(R)\big)
+ \quad\text{has projections }\cA,\cB .
+\]
+Only the projections are separately extendable. The sets $\cA,\cB$ may be smaller than the full minor spaces. Free combination means $\Gamma=\cA\times\cB$. The projective relation differs from the relation on trace records. A class can admit multiple boundary embeddings.
+
+For $x=[X]$ on $L$, $y=[Y]$ on $R$, define
+\begin{equation}\label{class}
+ \ell_x=\rho_{p,G_S^{-1}}(\row X),\qquad
+ r_y=\rho_{p,G_T}(\ker Y),\qquad
+ a(x)=\log(p/\ell_x),\quad b(y)=\log r_y .
+\end{equation}
+The left kernel modulo $p$ is $\ker X$, whose orthogonal code is $\row X$. The projected right kernel is $\ker Y$ because the upper block can be canceled by the columns in $S$. Independent column scalings extend across \emph{each} edge. Thus \eqref{factors} holds with $m=p$ and $x\sim y$ replaced by $(x,y)\in\Gamma$ (III, \S10, (7)). The functions in \eqref{class} are worst endpoints within classes. Unoptimized slopes do not descend in general.
+
+\subsection{From one block to two local embeddings}
+The key reduction of III, Lemma~1 is simultaneous. Use full row rank representative matrices $X,Y$. Angle brackets here denote column span. Put $V=\langle X\rangle$, $U_A=\langle X_A\rangle$, $K=\ker Y$, and $K_B=K\cap\F^B$ by zero extension. For $A\subseteq S$, $C\subseteq T$, let $B=T\setminus C$. The pair extends precisely when \emph{one} linear map $F:K\to V$ realizes all ranks
+\begin{equation}\label{block}
+ d(A,C)=r_M(A\cup B)-r_L(A)-r_R(B)
+ =\rk(K_B\xrightarrow{F}V\longrightarrow V/U_A).
+\end{equation}
+Indeed, choose a complement to the $S$-span and write a witness as
+$\left(\begin{smallmatrix} X&D\\0&Y\end{smallmatrix}\right)$.
+Projecting the mixed span onto the bottom block leaves upper kernel $U_A+D(K_B)$. Conversely extend $F$ linearly to obtain $D$. Taking $A=C=\varnothing$ gives $\rk F=k$.
+
+Put $H_0=\F^k$, factor $F=f_0 g_0^*$ by injections $f_0:H_0\hookrightarrow V$, $g_0:H_0^*\hookrightarrow K^*$, and let $W_C\le K^*$ be spanned by the coordinate evaluations indexed by $C$. These evaluations represent $Z$, and $W_C=K_B^\perp$. In the following pairing $Q_C$ denotes a dual trace. With $P_A=f_0^{-1}U_A$, $Q_C=g_0^{-1}W_C$ we obtain
+\begin{equation}\label{pair}
+ d(A,C)=k-\dim P_A-\dim Q_C+e(P_A,Q_C),\qquad
+ e(P,Q)=\rk(Q\to P^*).
+\end{equation}
+In fact $g_0^*K_B=Q_C^\perp$ and its intersection with $P_A$ has dimension $\dim P_A-e(P_A,Q_C)$. These are algebraic annihilators with no metric involved. The local dimensions are forced by setting one argument empty,
+\[
+ \dim P_A=r_L(A)-r_{M/T}(A),\qquad
+ \dim Q_C=r_Z(C)-r_{M^*/S}(C).
+\]
+A local exposure is a whole arrangement of such traces realized by one embedding satisfying those dimensions. A flat of a represented matroid consists of all labels in the span of its columns. Thus the local tests can be indexed by flats.
+
+\lead{Testing the full exposure set}
+III, Lemma~2 counts rather than assumes simultaneous realizability. For each flat $J$ with span $U_J$ in a represented space $V'$, prescribe allowed inverse images $\mathcal D_J$ in a $k$-space. Intersect the list at the loop flat (the set of zero columns) with $\{0\}$ to enforce injectivity. Define $c_J(D)$ by $\ind_{\mathcal D_J}(P)=\sum_{D\le P}c_J(D)$. Expanding the product of indicators and summing over all maps gives the exact count
+\[
+ \sum_{(D_J)}\left(\prod_J c_J(D_J)\right)
+ p^{\,k\dim V'-\dim(\sum_J D_J\otimes U_J^\perp)} .
+\]
+Indeed $h(D_J)\subseteq U_J$ imposes homogeneous equations spanned by $D_J\otimes U_J^\perp$ in the dual map space. Testing positivity uses linear ranks and integer arithmetic. Testing only one embedding of each class would lose valid extensions.
+
+\subsection{Certificates from the basis tests}
+\begin{thm}[Paper III, Theorem A]\label{cert}
+There exist maps $\Phi:\cR(L)\to 2^\Omega$ and $\Psi:\cR(R)\to 2^\Omega$, independently computable on the two sides from the common rank data and the respective representations, such that
+\begin{equation}\label{factorization}
+ (x,y)\in\Gamma\iff\Phi(x)\cap\Psi(y)\ne\varnothing,\qquad
+ |\Omega|\le B(p,k):=\prod_{i=1}^{k-1}(1+g_i)^{g_i},\quad
+ g_i=\prod_{j=0}^{i-1}\frac{p^k-p^j}{p^i-p^j}.
+\end{equation}
+Empty products are one. After removal of indices unused on either side, the two nonempty profile families intersect across every pair precisely in the free combination case.
+\end{thm}
+\begin{proof}[Proof of the certificate construction]
+Write $l=r_L(S)$ and $z=r_Z(T)$. For level $i$ use $A$ independent in $L$, spanning $M/T$, of size $l-k+i$, and $C$ independent in $Z$, spanning $M^*/S$, of size $z-k+i$. Every possible basis $A\cup(T\setminus C)$ must have these properties, by considering also its dual complement. For locally admissible embeddings \eqref{pair} gives its rank as $r_M(E)-i+e(P_A,Q_C)$. Thus the binary basis table at level $i$ tests perfect pairings of two $i$-spaces. Levels $0,k$ are automatic. Agreement on bases recovers every rank by maximizing intersection size with a basis (III, Lemma~3).
+
+Group rows of each interior basis table by equality. Equal traces in any witness force equal rows, so there are at most $g_i$ row types, the number of $i$-spaces of $H_0$ by counting ordered independent lists. Color each such space by a type or an unused symbol. A left class accepts a coloring tuple if one local embedding gives every tested trace the required color. A right class accepts if one local embedding gives the prescribed perfect-pairing answers against \emph{every} colored space of each type. Both are list tests of the preceding paragraph. A joint witness colors its occupied spaces consistently. Conversely, two accepting embeddings fit by the basis tests. The frame must be common to all levels. Counting colorings proves \eqref{factorization}.
+\end{proof}
+
+\subsection{The plane, smaller minors and rigidity}\label{rigid}
+A hyperplane is a flat of rank one less than the whole rank. The projective points of a vector space are its one-dimensional subspaces. An invertible linear change of coordinates induces a permutation of these points, called a projectivity. In dimension two this set of points is the projective line, with $p+1$ points over $\F$.
+A rectangle is a Cartesian product of a set of rows and a set of columns. Let $\bc(\Gamma)$ be the minimum number of rectangles contained in $\Gamma$ that cover it. By indexing the rectangles, this equals the smallest possible alphabet size of a set-intersection description without constraints on local computation.
+
+For $k=2$, the only interior tests use the hyperplanes with one-dimensional traces. Mark the left annihilators $P_A^\perp$ and right lines $Q_C$ on the same projective line. Zero entries of the basis test require equality. The nontrivial components of the bipartite graph of zeros, called \emph{links}, are complete bipartite, and different components require distinct points. The unmatched labels must avoid the linked points and opposite unmatched points. A certificate assigns distinct points to the links and partitions the residual points into two allowed sets, up to simultaneous projectivity. One must still check local admissibility. This is III, Theorem~B, extending the fixed-arrangement test of II, Proposition~3. Matching just the linked labels can miss a forbidden coincidence.
+
+\begin{thm}[Paper III, Theorem C]\label{sharp}
+Among $\F$-representable cuts of connectivity two, the largest possible $\bc(\Gamma)$ is $(p-2)!$. A certificate family of at most this size suffices.
+\end{thm}
+
+\begin{proof}[Proof of the bound, following III, \S6]
+Over $\mathbb F_2$ a matrix in basis form $[I\mid U]$ is determined by the zero pattern, read off by single basis exchanges. Over $\mathbb F_3$ two such matrices have nonzero entries differing by signs. In the bipartite graph of the support of $U$, a cycle without a chord gives a square minor with just two nonzero determinant terms. Their ratio is determined by whether this minor vanishes, a basis test. The entrywise ratios thus have alternating product one around every chordless cycle. Splitting at a chord gives the same property on all cycles. Propagating row and column factors along a spanning forest matches all signs, with the cycle condition ensuring agreement on remaining edges. Rescale the basis columns back. Hence there is a single projective class on each side in these two fields \cite[Thm.~7.40]{baker}.
+
+For $p\ge5$ let $t$ be the number of links and $n=p+1-t$. A choice of positions for the links leaves $n$ points. If either side has no unmatched labels, one allocation suffices. Give every remaining point to the other side. If both sides need points there are at most $2^n-2$ nontrivial allocations. Three distinct ordered points can be sent to any prescribed triple by exactly one projectivity, by choosing two basis vectors and then fixing their relative scale. For $t\ge3$ this leaves $(p-2)!/n!$ choices of link positions. When both sides need points, $n\ge2$ and $2^n-2\le n!$ by induction from $n=2,3$.
+
+If $t\le2$, put $h=3-t$. After fixing the links the remaining projectivities are transitive on ordered $h$-tuples of distinct remaining points. For a proper nonempty allocation of size below $h$ there is at most one orbit per size. Each larger allocation can be moved to include a fixed $h$-tuple, giving at most $2^{p-2}-1$ more orbits. For $p\ge7$ their sum is at most $(p-2)!$. For $p=5$ and $h=2,3$, using complements gives one orbit per size, at most five. For $p=5$ and $h=1$, the group fixing two points rotates four remaining points. A pair is adjacent or opposite, giving four orbits in total over sizes one through three.
+For sharpness, let both $L$ and $Z$ be the uniform rank-two matroid on $p+1$ points, meaning that every pair is a basis. Fix a bijection of labels. Enumerate the lines of the boundary on the left and give each paired right label the annihilator of its left line. All mixed ranks are independent of this enumeration by \eqref{pair}. Use the isomorphisms in \eqref{pair} to construct the upper block as in \eqref{block}. Each list exhausts the line and all labels are matched across the cut. Normalizing a triple leaves $(p-2)!$ possibilities. The relation is a permutation matrix. A contained rectangle covers at most one entry. This gives the example of III, Theorem~C. The lower bound concerns compatibility.
+\end{proof}
+\lead{Relation to earlier methods}
+Boundary intersections are already used for bounded branch-width calculations \cite[\S\S3--4]{hlineny}. Kr\'al' \cite[\S4.2]{kral} stores sets of possible boundary subspaces for groups of subsets with identical behavior. Here the inputs on the two sides are prescribed representation classes. The same embedding must work at all levels. Paper~III, Theorem~D further reduces this test when both sides contain appropriate modular flats. This structural reduction is not needed for price selection.
+\section{From compatibility to a finite set of prices}\label{prices}
+We can now separate price selection from its geometric origin. Let $\Gamma\subseteq\cA\times\cB$ be finite, nonempty and without isolated vertices. Fix $a\colon\cA\to\mathbb R$ and $b\colon\cB\to\mathbb R$. Each realization $N$ lies above an edge $(x,y)$ and has endpoints $a_N,b_N$. Define $I_N=(a_N,b_N)$ and the two gaps as in \eqref{gaps}. Assume
+\begin{equation}\label{tight}
+ a_N\le a(x),\qquad b_N\ge b(y),\qquad
+ \text{each edge has a realization attaining both equalities}.
+\end{equation}
+This last clause is essential. Theorem~\ref{gluing} proves it for boundary records, and the independent rescalings in \eqref{class} prove it for projective classes.
+
+Take any finite exact cover $\Gamma=\bigcup_{\omega\in\Omega}A_\omega\times B_\omega$ by nonempty rectangles. In \eqref{factorization} use $A_\omega=\{x:\omega\in\Phi(x)\}$ and $B_\omega=\{y:\omega\in\Psi(y)\}$, discarding a product if \emph{either} factor is empty. Set
+\[
+ l_\omega=\max_{x\in A_\omega} a(x),\qquad
+ u_\omega=\min_{y\in B_\omega} b(y),\qquad I_\omega=(l_\omega,u_\omega).
+\]
+Keep endpoints as ordered pairs even when the interval is empty. For a finite nonempty list $\mathcal P\subset\R$ define its worst signed clearance
+\[
+ c(\mathcal P)=\min_N\max_{\lambda\in\mathcal P}
+ \min\{\lambda-a_N,b_N-\lambda\}.
+\]
+It is positive precisely when each realization has an intrinsically exposing price on the list, for the finite families considered here.
+
+Equation \eqref{candidate} below is the logarithmic form of the procedure already stated in III, \S14a, p.~21, using its (6) and (7). The additional step is to keep both endpoints. Each rectangle interval must be met because it is realized. Meeting all of them suffices. Unattained endpoint estimates alone give only a sufficient test.
+
+
+\begin{lem}[Monotone objectives]\label{monotone}
+Let $F\colon\mathbb R^2\to\mathbb R$. Suppose $F(l,u)\le F(l',u')$ whenever $l'\le l$ and $u\le u'$. Under \eqref{tight},
+\[
+  \min_N F(a_N,b_N)=\min_\omega F(l_\omega,u_\omega).
+\]
+The left minimum is attained even for an infinite family of realizations.
+\end{lem}
+\begin{proof}
+Take a left maximizer and a right minimizer in the same rectangle. They form an edge, so some realization attains the two endpoints together. Conversely, for any realization choose a rectangle containing its edge. Then $a_N\le l_\omega$ and $u_\omega\le b_N$. Monotonicity gives one inequality and attainment gives the other.
+\end{proof}
+\newpage
+\begin{thm}[Exact reduction of price selection]\label{menu}
+Under \eqref{tight} the following conclusions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item The joint gap is
+\begin{equation}\label{candidate}
+ \boxed{\displaystyle\JJ=\min_\omega
+ \left(\min_{y\in B_\omega}b(y)-\max_{x\in A_\omega}a(x)\right).}
+\end{equation}
+Every $I_\omega$ is realized, and every $I_N$ contains some $I_\omega$.
+\item For every finite nonempty price list,
+\begin{equation}\label{priceclear}
+ c(\mathcal P)=\min_\omega\max_{\lambda\in\mathcal P}
+ \min\{\lambda-l_\omega,u_\omega-\lambda\}.
+\end{equation}
+The list of rectangle midpoints attains the best possible clearance $\JJ/2$.
+\item If $\JJ>0$, a set of prices works for all realizations exactly when it meets all $I_\omega$. The inclusion-minimal distinct realized intervals form the same family $\mathcal M$ for every cover after deleting duplicates and strict supersets. The minimum list size $\tau$ satisfies
+\begin{equation}\label{counts}
+ \tau=\max\{|\mathcal D|:\mathcal D\subseteq\mathcal M
+       \text{ pairwise disjoint}\}
+ \ \le\ |\mathcal M|\ \le\ \bc(\Gamma)\ \le\ |\Omega|.
+\end{equation}
+In particular $\tau=1$ precisely when $\SSep>0$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Choose the two extreme classes in one rectangle. Their pair is an edge because the entire product lies in $\Gamma$. Hypothesis \eqref{tight} realizes its endpoints together, so $(l_\omega,u_\omega)$ occurs. Conversely for any $N$ choose a rectangle containing its edge. Then
+\[
+ a_N\le a(x)\le l_\omega,\qquad b_N\ge b(y)\ge u_\omega .
+\]
+This proves (i) even for reversed endpoints. It also proves (ii), since for each price both distances can only increase when the left endpoint decreases and the right endpoint increases. The midpoint gives half the width in its own rectangle. No list can do better in a realization attaining the least width.
+
+For (iii), hitting all actual intervals is necessary for success and equivalent to hitting the rectangle intervals by (i). The two directions in (i) also prove the assertion about minimal intervals. For a direct proof of the interval min--max theorem, take the smallest right endpoint $u$ remaining. Among all remaining intervals starting strictly before $u$, let $l$ be the largest left endpoint. Choose any point of $(l,u)$ and remove the intervals it hits. These are precisely the intervals starting before $u$. Mark one interval ending at $u$ and repeat. Every later marked interval begins at or after $u$, so the marks are pairwise disjoint. They require as many prices as were selected, proving optimality. Touching open endpoints give disjoint intervals. This is Gallai's interval theorem, recorded explicitly for open intervals in \cite[Satz~I and footnotes~1--2]{gallai}. Apply the minimal-interval assertion to a minimum rectangle cover for the second inequality in \eqref{counts}. Lastly the intersection of all strict intervals is $(\max_N a_N,\min_N b_N)$.
+\end{proof}
+
+\begin{cor}[Field and connectivity bound]\label{primebound}
+For a forced coordinate cut of prime exponent under a fixed Euclidean metric,
+\[
+ \tau\le\bc(\Gamma)\le
+ \begin{cases}
+  1,& k\le1\ \text{or }p=2,3,\\
+  (p-2)!,& p\ge5,\ k=2,\\
+  B(p,k),& p\ge5,\ k\ge3 .
+ \end{cases}
+\]
+Within these bounds a list can attain worst clearance $\JJ/2$.
+\end{cor}
+\begin{proof}
+Take the midpoints for a minimum cover in Theorem~\ref{menu}. Apply Section~\ref{forcing} and the bounds of Section~\ref{matroids}.
+\end{proof}
+
+\subsection{What exactly does a price certify?}\label{tolerance}
+Let $\mathcal T=\{(x,y):a(x)<b(y)\}$ on the retained projections. For a forced cut, $\Gamma\subseteq\mathcal T$. The minimum price number is exactly the least number of rectangles \emph{inside $\mathcal T$} whose union contains $\Gamma$. Indeed a price gives the rectangle
+$\{x:a(x)<\lambda\}\times\{y:\lambda<b(y)\}$. Conversely any nonempty rectangle contained in $\mathcal T$ has $\max a<\min b$ on its two sides, and a price in between covers it. The equivalence to realized intervals uses \eqref{tight}. Such a rectangle can include incompatible pairs. This is why a short price list may convey much less than an exact compatibility certificate.
+
+For a required strict clearance greater than $\eta\ge0$, replace each interval by $(l_\omega+\eta,u_\omega-\eta)$. Feasibility is exactly $2\eta<\JJ$, and the same greedy procedure gives the minimum size at that tolerance. For clearance \emph{at least} $\JJ/2$ use the closed intervals $[l_\omega+\JJ/2,u_\omega-\JJ/2]$. Choosing the least remaining right endpoint at each step gives the smallest list attaining optimal clearance, by the same disjointness proof. If the prices themselves incur error at most $\eta$, the midpoint list has remaining clearance at least $\JJ/2-\eta$. Neither midpoint construction nor greedy selection identifies which price succeeds for a latent realization. Without additional data, a rule returning just one price from the common readings succeeds universally exactly when $\SSep>0$.
+
+\subsection{Independent tests on finite tables}\label{general}
+Here is a way to construct the rectangles themselves. It isolates the common counting argument behind subgroups and subspaces. All sets in this construction are finite. There can be several possible boundary types, indexed by $h$. Fix one type for now. At each level $i$ there is a set of left probes, a set of $s_i$ possible positions and a prescribed report for every probe. A report can be the entire row of answers to all right probes. Let $d_i$ be the number of distinct prescribed reports at that level.
+
+A left candidate $x$ admits certain placements of its probes into the positions. A right candidate $y$ admits certain assignments of reports to the positions. Local rules may couple all levels on a side. The two candidates are compatible for this type if there is one allowed placement and one allowed assignment giving each probe its prescribed report. We assume each prescribed report name occurs and distinct names denote distinct reports.
+
+\begin{lem}[Independent tests]\label{color}
+Color each position by a prescribed report name at its level or leave it blank. A left candidate accepts if some allowed placement sends each probe to a position of its color. A right candidate accepts if some allowed assignment agrees with every nonblank color. A pair is compatible exactly when the two candidates accept a common coloring.
+\end{lem}
+\begin{proof}
+In a joint solution, two probes sent to the same position must prescribe the same report. Color the occupied positions accordingly and leave the rest blank. Both candidates accept. Conversely, combine two witnesses for the same coloring. On every occupied position the right report equals the required left report. This works simultaneously over the whole table.
+\end{proof}
+
+The unfiltered number of colorings is $\prod_i(1+d_i)^{s_i}$. Left acceptance requires an injection of report names into positions at each level, by choosing a representative probe of each name and taking its position. Discard a type as soon as any such injection is impossible. For each remaining type $h$ write $s_{hi}$ for its number of positions at level $i$.
+
+\begin{cor}[From finite tables to prices]\label{transfer}
+Suppose an edge exists exactly when some boundary type admits a joint solution. Use the attainment hypotheses \eqref{tight}. For every type keep only colorings accepted on both sides. The resulting tagged colorings give an exact cover of size at most
+\[
+  \sum_h\prod_i(1+s_{hi})^{s_{hi}} .
+\]
+There is a nonempty list within this bound with worst signed clearance $\JJ/2$. If every realization has a nonempty strict interval, the list exposes the stage in every realization.
+\end{cor}
+\begin{proof}
+Use a common type and a common coloring as one index. Lemma~\ref{color} gives exactness in both directions. Each retained type has $d_i\le s_{hi}$. Count the colorings and apply Theorem~\ref{menu} to the resulting nonempty rectangles. Removing duplicate midpoint prices cannot increase the list size.
+\end{proof}
+
+\subsection{The bound for a finite abelian boundary}
+The following relation is the one on records in Section~\ref{glue}. One type means one choice of isomorphism class for the common subgroup. For a finite abelian group $H$ its order is its number of elements. The positive integer $h=c(S,T)$ below is that order.
+
+\begin{thm}[Subgroup certificates]\label{abelian}
+For each abelian group $H$ of order $h$ let $t_j(H)$ be the number of its subgroups of order $j$. For any realizable table, the record relation has an exact rectangle cover of size at most
+\begin{equation}\label{hbound}
+ B_{\rm ab}(h)=\sum_{[H]:\,|H|=h}
+ \ \prod_{\substack{j\mid h\\1<j<h}}
+ (1+t_j(H))^{t_j(H)} ,
+\end{equation}
+where the sum is over abelian isomorphism types. Consequently a forced cut admits a list of at most $B_{\rm ab}(h)$ prices attaining optimal worst clearance. In particular the bound depends only on the amount $\log h$ of shared character information.
+\end{thm}
+\begin{proof}
+Group the left subsets $A$ by their entire row $(c(A,B))_{B\subseteq T}$. A type has order $j=c(A,T)$. Fix a candidate group $H$. In a joint witness equal left trace subgroups imply equal row types. Thus if there are more than $t_j(H)$ types of order $j$, discard $H$. For orders $1$ and $h$ the trace is fixed and its color is forced, including the case $h=1$.
+
+For each remaining order color every subgroup of $H$ by a row type of that order or an unused symbol. The certificate consists of the group and all its colors. A left record accepts if some identification of its boundary with $H$ takes every trace to a subgroup of its type. A right record accepts if some identification with $H$ makes every right trace $Y_B$ meet every colored subgroup in the size prescribed by that color's $B$ entry. In both tests the identification is simultaneous. A joint witness colors just the occupied subgroups by their well-defined types. Conversely, composing the left identification with the inverse right identification gives \eqref{matching}. The products of acceptance sets are therefore an exact cover. Counting choices gives \eqref{hbound}. Apply Theorems~\ref{gluing} and \ref{menu}.
+\end{proof}
+
+Restrict the sum to possible boundary types. A cyclic component needs only one certificate. Bounds for primary components multiply since isomorphisms and intersection orders split prime by prime. For an elementary boundary of dimension $k$, $t_{p^i}=g_i$, recovering the coarse product. This transfer of the coloring proof makes no sharpness claim.
+
+\section{When compatibility changes the geometry}\label{examples}
+\subsection{Two prices and eighty-one rectangles}
+Use the standard Euclidean metric in II, Theorem~7. For a prime $p\ge5$ and integer $q\ge1$ put four labeled classes of sizes $q(1,2,3,3)$ on $S$ and $q(1,3,2,3)$ on $T$. Choose four distinct ordered lines in $\F^2$. Embed the plane into $\F^T$ by nonzero forms whose kernels are the lines of the indicated labels. Take the standard basis as the $T$ generators and arbitrary nonzero vectors on the corresponding embedded lines as the $S$ generators. This gives $k=2$.
+
+Modulo a subset of the $T$ basis, the rank added by the $S$ vectors is the dimension of their span minus its intersection dimension with the common kernel of the remaining forms. It depends only on label matches. Conversely the table forces $T$ to be a basis, the $S$ labels to span four directions in a plane, and each form to vanish precisely on its assigned direction, by omitting one $T$ coordinate at a time. Identifying a plane with its dual by a nonzero alternating form gives the same ordered projective shape on both sides. All shapes occur and three labels fix a projective frame. Thus the minor relation is a matching of size $p-2$, and $\bc(\Gamma)=p-2$.
+
+For $p^2\ge24q$, put $L_*=(35q^2)^{1/4}$, $U_*=\sqrt{6q}$. The all-rank calculation of II, \S9 gives factor $L_*$ for the preferred shape of each side and $U_*$ otherwise. The preferred shape places the two lightest labels on one pair of a harmonic quadruple, meaning two axes and the two diagonals. The preferred partitions are $12|34$ and $13|24$. Normalizing the first three labels to $[1:0],[0:1],[1:1]$, the fourth would have to be $[1:-1]$ and $[2:1]$ respectively. They differ in these characteristics. Thus
+\begin{equation}\label{four}
+ \SSep=\log\frac{\sqrt{35}\,q}{p},\qquad
+ \JJ=\log\frac{\sqrt[4]{1260}\,q}{p}.
+\end{equation}
+Without the size condition, the strict tests are still exactly $p^4<1225q^4$ and $p^4<1260q^4$, respectively. The exact numerical formulas above are used only in their proved range.
+
+At $p=83,q=14$ we have $35q^2=6860<6889=p^2$ and $p^4=47458321<48404160=1260q^4$. Every realization has the stage and there is no common strict price. The two minimal intervals are
+\[
+ \bigl(\log(p/U_*),\log L_*\bigr),\qquad
+ \bigl(\log(p/L_*),\log U_*\bigr).
+\]
+They are disjoint, and the remaining optimized interval contains both. Theorem~\ref{menu} now gives $\tau=2$ while $\bc(\Gamma)=81$. This settles the logical issue behind independent optimization. The obstruction is the simultaneous requirement on the two worst shapes, and persists after optimization over all positive ranks.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\draw[graytext,->] (0,-.15)--(9.9,-.15) node[right] {$\lambda$};
+\foreach \x/\lab in {0.6/{\log(p/U_*)},4.06/{\log L_*},5.55/{\log(p/L_*)},9.01/{\log U_*}}{
+ \draw[graytext!50,dotted] (\x,-.15)--(\x,1.66);
+ \node[below] at (\x,-.17) {$\lab$};}
+\foreach \a/\b/\c/\h in {0.6/4.06/teal/.4,5.55/9.01/gold/.95,0.6/9.01/graytext/1.5}{
+ \draw[\c,line width=1.3pt] (\a,\h)--(\b,\h);
+ \draw[\c,fill=white,thick] (\a,\h) circle(2.2pt) (\b,\h) circle(2.2pt);}
+\foreach \x/\h in {2.33/.4,7.28/.95}{
+ \fill[ink] (\x,\h) circle(2.5pt);
+ \draw[ink,dashed] (\x,-.15)--(\x,1.55);}
+\end{tikzpicture}\par
+\small\color{graytext}Optimized intervals in endpoint order. Dashed lines mark two sufficient prices.
+\end{center}
+
+\newpage
+\subsection{Which metrics detect a missing pair?}
+Free combination implies simultaneous attainment, equivalent to numerical equality, which implies agreement of the strict tests. Both one-way implications can be strict. Already at $q=1$ the gaps in \eqref{four} differ and both are negative for $p\ge7$. Multiplying all lengths on $T$ by $c>0$ adds $\log c$ to both gaps without changing $\Gamma$. For a fixed geometry equality of strict answers under \emph{all} such dilations is therefore equivalent to numerical equality. Sufficiently large dilation gives a single common price even for a relation with large cover number.
+
+\begin{thm}[Paper III, Theorems E and F]\label{metrics}
+In prime exponent, free combination is equivalent to equality of the gaps for every block-orthogonal metric, and equivalently to agreement of the strict answers for every such metric. Rational positive definite block Gram matrices suffice. For every $p\ge7$ there are connectivity-two relations lacking free combination for which the gaps agree for every positive diagonal metric.
+\end{thm}
+
+\lead{How a block metric detects a prescribed pair}
+For a target code of dimension $j$ lift a systematic basis to an integral unimodular frame by adjoining the complementary coordinate vectors. In that frame use the block Gram matrix $\diag(I_j+\mathbf1\mathbf1^{\mathsf T},H^2 I)$ for a large integer $H$. The first block embeds by appending the negative coordinate sum. For $r$ independent rows there, the enlarged columns sum to zero. A basis of columns admits an exchange for each basis column, hence at least $r+1$ nonzero integral maximal minors. The normalized volume is at least $(r+1)^{1/(2r)}$, strictly decreasing in $r$. Equality at $j$ requires the entire first-block lattice by the index formula. A trial leaving that block incurs a minor of absolute value at least $H$ in the scaled embedding. Thus only the target code of that dimension attains the best value. The zero and full dimensional cases have no competitors.
+
+Choose the two target codes from a missing pair, inverting the left Gram matrix. Even after all scalings, attainment forces the prescribed classes. The separate extrema cannot coexist, so $\JJ>\SSep$. A rational dilation in $(2^{-\JJ},2^{-\SSep})$ gives $\SSep<0<\JJ$. In particular a relation is rectangular exactly when, for every such metric in which the stage is forced, its minimum price number is one.
+
+\lead{Why diagonal weights can fail}
+In III, \S\S12--14 the left minor is $U_{2,4}$ and the dual right minor is $U_{2,4}\oplus M(K_4)$, with $M(K_4)$ the cycle matroid of the complete graph. The rigid graphic summand fixes the frames so that the variable parameters $x,w$ lie in
+$D_0=\mathbb P^1(\F)\setminus\{\infty,0,1,-1\}$ and compatibility means $x\ne w$. The weighted four-point lemma ensures that some optimum on each side can be taken harmonic. The available harmonic sets are $\{-2,-1/2\}$ and $\{2,1/2\}$, disjoint for $p\ge7$. A pair of optima thus always extends. The conclusion survives arbitrary positive column multiplicities on the two indicated lists, with repetition on the dual side interpreted as series extension on the primal side.
+
+III, Proposition~G gives an exact diagonal test. Some weights separate the gaps exactly when the product of two attainable \emph{entire} minimizing sets misses $\Gamma$. After normalizing the least squared weight to one, an optimizing rank-$r$ integral basis has every maximal minor bounded in absolute value by $p^r$, since $pe_i$ is available and Cauchy--Binet has nonnegative terms. Pivot ratios give finitely many candidate rational spans. Comparing their saturated volumes reduces the attainable-set test to polynomial inequalities. This is a finite decision, without an efficiency bound.
+
+\newpage
+\section{Stability and incomplete data}\label{stability}
+\subsection{Perturbing a known problem}
+Assume integer ranks and consider interior vertices. Suppose probe costs have absolute error at most $\eps$, and a reported $Y$ is within $\xi$ of the measured optimum at $\lambda$. Perturbing its score and the infimum separately gives
+\[
+ q_\lambda(Y)-\phi(\lambda)
+ \le \phi_{\Obs}(\lambda)-\phi(\lambda)+2\eps+\xi.
+\]
+At the midpoint of a true vertex with slope jump $\gamma$, \eqref{margin} forces $Y=X$ if $\delta+2\eps+\xi<\gamma/2$. If $X$ is available the local restriction loss is zero, so exact optimization tolerates $\eps<\gamma/4$. The measurement errors need not preserve submodularity.
+
+Conversely, suppose an observed $X$ realizes a measured vertex of rank $j$ with slope jump $\widetilde\gamma$, and a valid bound $\delta\le L$ is known. Then
+\[
+ \widetilde\gamma>2L+4\eps\quad\Longrightarrow\quad
+ X\text{ is a full stage}.
+\]
+Indeed the measured hull $\widetilde P$ differs from $P_{\Obs}$ by at most $\eps$ by convex combinations. Thus $P\ge\widetilde P-L-\eps$ and $C(X)\le\widetilde P(j)+\eps$. The second difference at $j$ of a polygon with integer knots is its slope jump. Hence $P(j-1)+P(j+1)>2C(X)\ge2P(j)$. A different full representative at $j$ would contradict the same-rank bound in Proposition~\ref{restriction}. An unknown $L$ cannot be supplied by simply assuming the coordinate hull is accurate.
+
+\subsection{Perturbing the observations that define the family}
+A different problem arises when the cost itself is unknown. If each labeled $\EE_J$ has error at most $\eps$, the candidate integer $n(A)$ lies in the interval obtained by exponentiating $\widetilde{\EE}_E-\widetilde{\EE}_{A^c}\pm2\eps$. A single integer in every interval fixes the profile assuming consistency. Otherwise retain all realizable profiles satisfying the \emph{original} error inequalities and any specified modulus. There are finitely many, since the total reading bounds the index. This also handles missing labels if an index bound is available. Assume at least one profile remains. If each has $\JJ>0$, the cut is forced. For a price list take the union of their minimal interval families and apply Theorem~\ref{menu} again. The sum of the individual bounds suffices. A single fixed-table bound is not justified by this union argument.
+
+For a direct sufficient test in the standard metric, let $s(A)$ be the coordinate section volumes of a full-rank rational lattice. For $B\subseteq U$, $|B|=r>0$, set
+\begin{align*}
+ P_U(B)&=s(U)/s(U\setminus B),\\
+ \ell_r(s)&=\min_{B,U}\left(P_U(B)^2+
+ \sum_{j\in U\setminus B}\min_{i\in B}P_U(B-i+j)^2\right)^{1/(2r)},\\
+ u_r(s)&=\min_{|B|=r}s(B)^{1/r}.
+\end{align*}
+Here $B-i+j$ exchanges $i$ for $j$. For any rank-$r$ rows of support $U$ choose one nonzero minor on $B$. Each extra column permits an exchange, and each selected absolute minor is at least the corresponding projected covolume $P_U$. Cauchy--Binet and coordinate trials give $\ell_r,u_r$ as lower and upper bounds on the best normalized volume at rank $r$ (II, Proposition~8). Let $P_{\rm low}$ be the lower hull of $(r,r\log\ell_r)$ and the origin. Then $P_{\rm low}\le P_N$, giving $L=\max(\PP-P_{\rm low})$ for exact data.
+
+Put $\ell=\min_r\ell_r$, $u=\min_r u_r$. For the dual section and projection in \eqref{geometric} the arrays satisfy
+\[
+ \log s_-(A)=\EE_T-\EE_{T\cup A}\ (A\subseteq S),\qquad
+ \log s_+(B)=\EE_T-\EE_{T\setminus B}\ (B\subseteq T).
+\]
+These follow by projection duality and lifting from $N_{S\cup B}$, respectively. Hence $\log(\ell(s_-)\ell(s_+))$ bounds $\SSep$ below and $\log(u(s_-)u(s_+))$ bounds \emph{every} gap above. In each log projection ratio the common term cancels, leaving error at most $2\eps$. Positive sums and minima preserve the multiplicative bounds, so each log bound at rank $r$ has error at most $2\eps/r$. The measured lower log product above $4\eps$ certifies a common price and a measured upper one at most $-4\eps$ excludes the stage in all fits (II, \S11). For the polygon test use
+\[
+ L=\max_t\bigl(\widetilde P_{\rm c}(t)-\widetilde P_{\rm low}(t)\bigr)+4\eps .
+\]
+Indeed each measured $\log s(U)$ and each measured $r\log\ell_r$ for the original lattice has error at most $2\eps$ by the same cancellation, so each hull moves by at most $2\eps$. Anchor the origin at zero. The probe error in the preceding subsection is now $2\eps$, so the measured jump must exceed $2L+8\eps$ for that test. These are deterministic margins. Translating sample sizes into confidence bounds would require a statistical model. In particular a persistent latent class is not resampled along one trajectory.
+
+\section{Levels of recovery}\label{levels}
+The following distinctions use noiseless distributional readings. The experiment, the set of allowable systems and the metric are part of the inference problem.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{.256\linewidth}X@{}}
+\toprule
+\textbf{Object recovered} & \textbf{Consequence and limitation}\\
+\midrule
+A numerical invariant & $\EE_E$ gives the total index. It does not determine an optimal profile. For instance, an index-two check supported on one axis or on two axes gives different singleton optima.\\
+Best value at each size & $F$ gives the coordinate polygon by reflection and concavification in the standard metric. Permuting axes preserves $F$ and can change an optimal label or the connectivity of a specified cut.\\
+A numerical polygon & The full polygon gives intrinsic ranks and slopes. Reflection of $N_1$ in Section~\ref{hidden} preserves both polygons and moves the corner. At a known contact with a full vertex, the labeled optimum identifies the span.\\
+One canonical stage & Appending an orthogonal unit axis to both index-five examples forces it to come first. The remaining polygons differ.\\
+A complete filtration & A flag gives all stage spans. For one system the corresponding heights also require the costs. For a common flag in the diagonal setting those heights follow from the readings. Even a common flag may leave the lattice unknown.\\
+A common witness & One intrinsic price forces its stage. The converse fails by Section~\ref{examples}. A single compatibility certificate accepted by \emph{all} retained classes is sufficient for rectangularity. Its existence in a particular cover is a stronger demand.\\
+The compatibility relation & The labeled prime table determines the relation through Theorem~\ref{cert}. It need not select the actual representation. The relation together with the metric factors determines forcing and the minimum price count.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The extra generator has order one, so every fitting lattice splits off the appended axis. The other generators have order five, excluding unit vectors in the residual index-five plane. Both rank-one and rank-two costs there are positive, so the axis is forced. To see the limitation of a complete flag, take the two congruences $x\pm y=0\bmod 3$. They have the same readings. These are all the fitting kernels, since each generator is nonzero modulo three. Give the two axes lengths $1$ and $4$ and keep them orthogonal. In both kernels the horizontal section has spacing $3$ and the vertical projection has spacing $4$. Since $3<4$, \eqref{geometric} gives the same complete flag in these distinct lattices.
+
+\begin{prop}[When the entire flag is identified]\label{fullflag}
+For a fixed diagonal metric the following conditions are equivalent on a nonempty labeled fiber.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The intrinsic flags of spans all coincide.
+\item Every fitting lattice has full polygon equal to the common metric coordinate polygon.
+\item Every successive quotient of the coordinate flag is semistable in every fitting lattice.
+\end{enumerate}
+When these hold, each interior stage has its own single price common to the fiber.
+\end{prop}
+\begin{proof}
+A common chain consists of coordinate spans by reflection invariance. Apply Proposition~\ref{restriction}. Conversely, equality forces the priced coordinate chain, which depends only on the corrected readings, to be the entire chain. Theorem~\ref{chainbound} on that chain gives the third equivalence. The common polygon supplies a strict price between each pair of adjacent slopes.
+\end{proof}
+Requiring only that every coordinate vertex be forced permits additional slanted vertices between them. The index-five example already exhibits this with just the endpoints. 
+
+\Needspace{7\baselineskip}
+\lead{Common certificates and common prices}
+A single rectangle covering $\Gamma$ exists exactly in the free combination case. A particular cover of a product can split it into smaller rectangles, so its given alphabet need not include a universal symbol. If free combination holds, a forced stage has one common price by \eqref{gaps}. The converse for a fixed metric fails by dilation. In a nonrectangular relation the certificates can vary even when the witnessing price is constant.
+
+\lead{Counting communication}
+Assume the rank data, field and test are public and each side is given its own projective class. A prover can announce a common index in $\lceil\log|\Omega|\rceil$ bits. Each party checks its own membership. Conversely, for any deterministic local checks with a fixed-length shared witness, each accepted string defines a rectangle. Soundness requires containment in $\Gamma$, and completeness requires a cover. Thus the minimum witness length in this convention is $\lceil\log\bc(\Gamma)\rceil$, the standard nondeterministic rectangle-cover argument \cite[\S5.2]{rough}. It counts witness bits only. Party responses, representation input length, precision of real prices and local computation are separate costs. A deterministic summary of $x$ for every opposite query must distinguish all distinct neighborhoods, and the neighborhood itself suffices. Theorem~\ref{cert} gives at most $2^{|\Omega|}$ neighborhoods on either side.
+
+A list index needs only $\lceil\log\tau\rceil$ bits when the list is public and a successful index is known to the sender. It certifies a price subject to a promise of compatibility. It need not certify compatibility itself. The entropy $\log h=k\log p$ in prime exponent bounds the interface indirectly through Theorem~\ref{abelian}. It is not a communication length. For example, two split parallel pairs give a unique class at $k=2$, while the matching of Section~\ref{rigid} at the same $p,k$ can require $(p-2)!$ rectangles. The latter witness cost can exceed $2\log p$. Appending independent one-sided coordinates preserves the boundary but can change the total predictive information. With arbitrary diagonal lengths one may append orthogonal unit-index axes of successively larger lengths to create arbitrarily many additional stages without increasing the cut connectivity.
+
+\section{Implications for an observer}\label{implications}
+
+\lead{What the readings determine}
+An observer with the labeled readings can test a proposed stage without first deciding which compatible lattice is the true one. For each possible pair of sides, the two scores are the last section slope and the first projection slope. The test asks whether the first number is strictly smaller than the second on every feasible pair. A label matters. Averaging over permutations of the coordinates can hide the very cut being tested.
+
+\lead{What one must still learn}
+A forced stage answers a yes-or-no question about the whole family. A price list gives several ways of witnessing the answer. When two realizations have disjoint intervals, a deterministic rule that sees only their common readings must give the same answer on both. It cannot select one successful price for both. Knowing an accepted rectangle suffices to select its midpoint. Knowing a successful price need not decide whether a pair is compatible.
+
+\lead{How to use a list}
+For each retained rectangle, compute the latest opening and earliest closing. Stop if the opening is at least the closing. The extremal pair then gives a realization where strict exposure fails. Otherwise delete repeated intervals and intervals properly containing another. For the fewest prices use the greedy construction of Theorem~\ref{menu}. For the largest tolerance use the midpoint rule, or apply the closed-interval construction in Section~\ref{tolerance} to reduce its size. A list minimizing the number of prices need not maximize tolerance.
+
+For example, the intervals $(0,4)$ and $(3,7)$ are both hit by $3.5$. The best single price has clearance $0.5$. The two midpoints $2$ and $5$ have worst clearance $2$. This calculation illustrates the two optimization goals without asserting that these two intervals constitute a lattice family.
+
+\lead{What is bounded}
+The number of rectangles bounds the number of local optimization pairs needed once their acceptance sets are available. It gives no corresponding bound on the time needed to find every local configuration, optimize over lattice ranks or compare real endpoints exactly. The number of canonical stages is also separate. One can add orthogonal coordinate axes of increasing lengths above all current slopes without enlarging the boundary at a cut that puts the new axes on one side.
+
+\lead{What is observed in time}
+The exact information formula uses the law of a source that keeps one hidden coset. A sample path stays inside that coset. Successive time steps do not supply independent samples of the original choice of coset. The price theorem by itself gives no procedure for assigning a unique Euclidean lattice to an arbitrary symbolic sequence.
+
+\section{Formal results and mathematical assumptions}\label{verify}
+The public Lean project is
+\href{https://github.com/kummahiih/lattice-stage-price-certificates-lean}{\texttt{lattice-stage-price-certificates-lean}}.
+The namespace is \texttt{LatticeStagePrices}. The notation below states the interface to the proofs. A mathematical application must supply the objects satisfying that interface. The publication directory contains the passage map, and \texttt{CLAIMS.md} gives the full declaration names. All results listed here also have written proofs in the preceding sections.
+
+\subsection{What the proofs take as input}
+The ordered model has an order lattice, a strictly increasing modular real rank and a submodular real cost. At the proposed stage, the two extremal secants exist with witnesses. The score difference satisfies the two-term lower bound in \eqref{margin}. A price minimizes the score at the proposed stage, allowing ties, exactly when it lies in the closed interval. A price makes that stage the unique minimizer exactly when it lies in the open interval.
+
+The compatibility model has a nonempty finite exact cover by finite nonempty rectangles. Realizations give edges, and their endpoint functions satisfy \eqref{tight}. The formal statements allow even an infinite collection of realizations under these assumptions. For each retained rectangle some realization attains both adverse endpoints. Every realization contains a rectangle interval in the sense of the two endpoint inequalities.
+
+\subsection{What the proofs return}
+For every real objective monotone under enlargement of the endpoint pair, the least value over realizations is attained and equals the minimum over the rectangle pairs. In particular, the least realized width equals the minimum rectangle width. All realized widths are positive exactly when this minimum is positive. For every finite list, meeting all realized open intervals is equivalent to meeting all retained rectangle intervals. The minimal endpoint pairs agree in both descriptions.
+
+For each nonempty finite list the least realized best signed margin equals the minimum computed on the rectangles. No list has clearance above half the least width. The set of rectangle midpoints attains that value. Its cardinality is at most the number of retained indices.
+
+Every finite family of nonempty open intervals admits a hitting set and a disjoint subfamily of equal size. Every disjoint subfamily has size at most that of any hitting set. When twice the strict tolerance is below the least width, a price budget suffices exactly when every disjoint family of trimmed rectangle intervals fits the budget.
+
+With the ordered and compatibility hypotheses together, a list exposes the stage in all realizations exactly when it meets every optimized edge interval. For finite sides, a budget of $n$ prices suffices exactly when $n$ rectangles inside the strict threshold relation cover the edge relation, allowing empty rectangles. If the stage is forced, a shortest exposing list exists with size equal to a maximum disjoint family of rectangle intervals and at most the number of retained rectangles.
+
+For finite tables, the common-coloring test is exact. A left acceptance witness embeds the distinct report names into the available positions at each level. The number of colorings for one type, discarding the entire type if any level is impossible, is bounded by the product of the position counts increased by one, each raised to its original count. Taking the union over types gives an exact cover by tagged colorings. Their number is bounded by the sum of those products. With attained edge scores, a list within the tagged bound attains the best possible signed clearance. If every realized interval has positive width, a list within that bound meets every realized open interval.
+
+\subsection{Scope of the application}
+The Euclidean construction of the ordered model, the entropy experiment, the quotient and dual volume identities, subgroup gluing, the interpretation of the slots as actual subgroups, and the projective and metric arguments are mathematical proofs or cited results. The formal theorems use their stated consequences as hypotheses. In particular, the Lean project does not independently compute the example with 81 classes or formalize the classification of the plane allocations. The repository records the toolchain, axiom audit and local kernel replay. Certification by an external service is a separate check.
+
+\section{Conclusion}
+A single list can witness a stage even when one common price is impossible. Its exact minimum size follows from two facts. First, the worst endpoint pair in each compatibility rectangle actually occurs. Second, a finite family of open intervals needs as many points as the largest disjoint subfamily. The first fact identifies the correct intervals to test. The second determines the cost of witnessing the stage once those intervals are known.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT and Codex assisted with mathematical development, preparation of the manuscript and Lean proofs, and verification checks.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\markboth{References}{}
+\begingroup\small\raggedright
+\setlength{\parskip}{1pt}
+\bibliographystyle{abbrv}
+\bibliography{price-certificates}
+\endgroup
+\end{document}
