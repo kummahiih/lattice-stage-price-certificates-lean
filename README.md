@@ -30,7 +30,8 @@ bash replay.sh
 
 The root project is discoverable by its `lean-toolchain` and `lakefile.toml`. Its default target imports all eleven proof modules. The script runs the build, checks theorem dependencies and the publication files, replays the kernel and compares both module lists with the source files.
 
-- [Local verification record](checks/RESULTS.md)
+- [certXiv TCB-0 replay for version 1](https://certxiv.org/objects/verifications/job-93df9e1e7fc2/2GILLFPQSNCMHOX7DZKJIVDUQS/report.json) · [Claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00233/editions/1/evidence)
+- [Verification record](checks/RESULTS.md)
 - [Theorems connecting the bounds to strict minimization](LatticeStagePrices.lean)
 - [Article files and build instructions](publication/README.md)
 
