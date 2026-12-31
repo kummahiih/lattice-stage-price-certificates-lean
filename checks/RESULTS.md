@@ -11,11 +11,14 @@ Local run on 31 December 2026, Linux x86-64. The command `bash replay.sh` comple
 | Threshold | Price budget and covers within the strict inequality | 4 | Passed |
 | Coloring | Common table certificates and counting | 12 | Passed |
 | Transfer | From tagged tables to price sets | 16 | Passed |
-| Root | Unique minimizers, budget and shortest list | 3 | Passed |
-| **Total** | **Eight modules** | **98** | **Passed** |
+| Obstruction | Cross comparisons and the exact lower certificate | 3 | Passed |
+| Closed | Closed intervals and the shortest optimal list | 7 | Passed |
+| Subgroups | Matching isomorphisms, code count and price bound | 19 | Passed |
+| Root | Unique minimizers, both budgets and the combined subgroup bound | 6 | Passed |
+| **Total** | **Eleven modules** | **130** | **Passed** |
 
 The count includes generated and private theorem declarations. The axiom audit found only `propext`, `Quot.sound` and `Classical.choice`. It rejected any project axiom and compared the audited module names against the source list. Lean's `leanchecker` replayed the same list. The checker script itself is outside the proof library.
 
-The [27 mapped statements](../CLAIMS.md) have distinct theorem names and unique exact passages in the submitted TeX. The mapping passed the [claim schema](claim-schema.json) from [certXiv OpenAPI](https://certxiv.org/api/openapi.json) and the additional dependency, text and byte checks. All 16 bibliography entries are cited. Checksums bind the four publication files. Rebuilding the PDF on another TeX installation can change its binary digest.
+The [44 mapped statements](../CLAIMS.md) have distinct theorem names and unique exact passages in the submitted TeX. The mapping passed the [claim schema](claim-schema.json) from [certXiv OpenAPI](https://certxiv.org/api/openapi.json) and the additional dependency, text and byte checks. All 16 bibliography entries are cited. Checksums bind the four submission files and a byte-identical short filename for the claims. Rebuilding the PDF on another TeX installation can change its binary digest.
 
 These checks establish the abstract Lean theorems under their stated hypotheses. Matching a name and a quotation does not verify their mathematical interpretation. Section 13 lists the written applications and the remaining formal assumptions. Only certXiv can report its own replay outcome and status for individual claims.
