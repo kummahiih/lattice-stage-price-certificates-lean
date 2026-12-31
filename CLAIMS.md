@@ -1,6 +1,6 @@
 # Claim map for [certXiv:2612.00233v1](https://certxiv.org/abs/certxiv:2612.00233v1)
 
-[Published PDF](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf) · [Repository PDF](publication/price-certificates.pdf) · [Edition-specific JSON](publication/certxiv-v1-claims.json) · [Verification record](checks/RESULTS.md)
+[Published PDF](https://certxiv.org/pdf/certxiv:2612.00233v1.pdf) · [Repository PDF](publication/price-certificates.pdf) · [Edition-specific JSON](publication/certxiv-v1-claims.json) · [Verification record](checks/RESULTS.md) · [certXiv claim evidence](https://certxiv.org/api/v1/papers/certxiv:2612.00233/editions/1/evidence)
 
 Each key identifies one exact passage of Section 13 and one named Lean theorem. Declaration names below are relative to the namespace `LatticeStagePrices`. Click a name to open its proof. The JSON spells out the hypotheses and logical dependencies. Background citations give context for the mathematical argument.
 
